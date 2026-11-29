@@ -16,8 +16,8 @@ The `<status>` in a `LOGS.md` command entry heading: `## #<n> â€” <timestamp> â€
 
 | Value | Meaning | Written when |
 |---|---|---|
-| `completed` | The command produced its artifact | The command finishes normally |
-| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`) |
+| `completed` | The command produced its artifact, or for `/merge`, merged the slice | The command finishes normally |
+| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`, `merge`) |
 | `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a malformed result |
 
 ### Change type
@@ -61,7 +61,7 @@ The first field of every subagent result. Each maps to exactly one command statu
 
 | Value | Meaning | Logged as |
 |---|---|---|
-| `complete` | The work is done; artifact block(s) follow | `completed` |
+| `complete` | The work is done; its artifact blocks, if it has any, follow | `completed` |
 | `needs-input` | The subagent stopped with questions for the user | `paused` |
 | `error` | The subagent couldn't do the work at all (e.g. missing input) | `failed` |
 

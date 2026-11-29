@@ -18,4 +18,4 @@ Show the base and its source: "Compared against `<base>` (<source>)."
 
 ## The changes
 
-The changes run from the merge-base of `HEAD` and the base to the working tree: committed and uncommitted edits together, plus untracked files that aren't ignored. Read each changed file's diff against the merge-base, and an untracked file whole.
+The changes run from the merge-base of `HEAD` and the base to the working tree: committed and uncommitted edits together, plus untracked files that aren't ignored. Read each changed file's diff against the merge-base, and an untracked file whole. On a slice review, `HEAD` and the working tree are the slice worktree's, per **The slice's worktree** in [`slices.md`](./slices.md).

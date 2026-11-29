@@ -1,7 +1,7 @@
 ---
 name: review
 description: 'Reviews code on three axes (spec, standards, correctness), one reviewer subagent per axis, and writes REVIEW.md. Use only when the user asks to review a Ptah spec, a ticket''s branch, or the current branch: each run costs up to three subagents.'
-argument-hint: '[<spec-id> | <ticket-id>] [--base <ref>]'
+argument-hint: '[<spec-id> | <ticket-id>] [<slice>] [--base <ref>]'
 ---
 
 # /review
@@ -14,9 +14,10 @@ Review the code on the axes its review target needs — spec, standards, correct
 
 ## Step 1 — Parse command arguments
 
-The raw arguments are `$ARGUMENTS`, trimmed. A `--base <ref>` pair anywhere in them sets `<base-ref>` to `<ref>`; take both tokens out. What's left is either empty or one token, `<spec-id>`. Anything else, including a `--base` with no ref after it, is a usage error: show these examples and stop.
+The raw arguments are `$ARGUMENTS`, trimmed. A `--base <ref>` pair anywhere in them sets `<base-ref>` to `<ref>`; take both tokens out. Take any `<slice>` number out too, wherever it sits, per **Picking the slice** in `../../guides/slices.md`. What's left is either empty or one token, `<spec-id>`. Anything else, including a `--base` with no ref after it, is a usage error: show these examples and stop.
 - `/ptah:review`: the spec, ticket or branch the current branch names
 - `/ptah:review k3f9`: the spec `k3f9`
+- `/ptah:review k3f9 2`: slice 2 of the spec `k3f9`
 - `/ptah:review PROJ-45`: the spec for `PROJ-45`, or with no Ptah spec, the current branch against ticket `PROJ-45`
 - `/ptah:review --base develop`: compare against `develop` instead of the branch this one was cut from
 
@@ -42,13 +43,15 @@ The **review target** is what the code is reviewed against, and it decides which
 - If the branch names a ticket, per **A ticket id from the branch** in that guide, the target is `ticket`, with `<ticket-id>` from the branch.
 - Otherwise the target is `branch`.
 
-On a sliced `spec`, per `../../guides/slices.md`, the review is a **slice review** of the current slice, or the **final review** once the feature is finished.
+A `<slice>` number on a `ticket` or `branch` target is a usage error: stop, saying slice numbers belong to sliced Ptah specs.
+
+On a sliced `spec`, per `../../guides/slices.md`, the review is a **slice review** of the slice picked per **Picking the slice**, run on its worktree per **The slice's worktree**, or the **final review** once the feature is finished. A slice that is already approved, per **Slice state**, keeps its review: skip Steps 3 to 7, offer the merge per **Merging a slice**, and hand off.
 
 On `spec`, if `IMPLEMENTATION-SUMMARY.md` in the work folder is empty or missing, stop:
 
 > "No implementation found for `<spec-id>`. Run `/ptah:implement <id>` first."
 
-The final review skips this check, since every slice is finished. The check only confirms the implementation happened: the reviewers never see `IMPLEMENTATION-SUMMARY.md`.
+The final review skips this check, since every slice is merged. The check only confirms the implementation happened: the reviewers never see `IMPLEMENTATION-SUMMARY.md`.
 
 `<review-folder>` is the work folder on `spec`, otherwise `.ptah/reviews/<branch-folder>/` per **Path conventions** in `RULES.md`.
 
@@ -96,7 +99,7 @@ Then resolve `<base>` and its `<source>` per **Resolving the base** in `../../gu
 
 ## Step 5 — Dispatch the reviewers
 
-Invoke the `ptah:reviewer` subagent once for each of the target's axes from Step 2, all in one message, in the foreground. Each prompt is **only** these lines, with `<plugin-root>` per `../../guides/delegated-work.md` and `<first line>` from the target, plus the `Slice:` line on a slice review:
+Invoke the `ptah:reviewer` subagent once for each of the target's axes from Step 2, all in one message, in the foreground. Each prompt is **only** these lines, with `<plugin-root>` per `../../guides/delegated-work.md` and `<first line>` from the target, plus the `Slice:` and `Worktree:` lines on a slice review:
 
 ```
 <first line>
@@ -104,6 +107,7 @@ Plugin root: <plugin-root>
 Axis: <axis>
 Base: <base>
 Slice: <review-folder>
+Worktree: <slice-worktree>
 ```
 
 | Target | `<first line>` |
@@ -172,4 +176,4 @@ On `branch`, leave out the Summary's Spec line and the **Acceptance criteria che
 
 On `spec`, append `/review completed` per `../../guides/logs-format.md`: each axis's counts from its result, `Acceptance criteria:` counted from the criteria check, and the verdict.
 
-Hand off per `../../guides/result-format.md`, with the base among the key facts, plus `Ticket: <ticket-id>` on `ticket`. On `ticket` or `branch` there's no spec for `/ptah:fix` to work from, so a `Next:` never recommends it. An `approved` slice review's `Next:` tells the user to check the result and commit it.
+Hand off per `../../guides/result-format.md`, with the base among the key facts, plus `Ticket: <ticket-id>` on `ticket`. On `ticket` or `branch` there's no spec for `/ptah:fix` to work from, so a `Next:` never recommends it. When a slice review is `approved`, offer the merge per **Merging a slice** in `../../guides/slices.md` once `/review completed` is logged.

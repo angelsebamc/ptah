@@ -19,7 +19,7 @@ Your prompt contains:
 - `Plugin root: <plugin-root>`, the absolute path where Ptah is installed.
 - `Axis: <axis>`, a review axis from **Review axis** in `<plugin-root>/guides/vocabulary.md`.
 - `Base: <ref>`, the branch, tag, or commit to compare against.
-- On a review of one slice of a Ptah spec, `Slice: <slice-folder>`. The contract is then `SPEC.md` plus `<slice-folder>SLICE.md`, and the acceptance criteria you check are the slice's **Criteria**: the rest of the feature belongs to other slices, so what `SPEC.md` asks beyond them isn't a finding.
+- On a review of one slice of a Ptah spec, `Slice: <slice-folder>`. The contract is then `SPEC.md` plus `<slice-folder>SLICE.md`, and the acceptance criteria you check are the slice's **Criteria**: the rest of the feature belongs to other slices, so what `SPEC.md` asks beyond them isn't a finding. It also has `Worktree: <path>`, the slice worktree that holds the code you review, per **The slice's worktree** in `<plugin-root>/guides/slices.md`.
 
 ## Step 1 — Read what your axis needs
 

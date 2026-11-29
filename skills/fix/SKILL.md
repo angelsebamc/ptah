@@ -1,7 +1,7 @@
 ---
 name: fix
 description: 'Applies the findings in a Ptah REVIEW.md, or only the codes you name, in auto, plan, or interactive mode, and appends a Fix Summary.'
-argument-hint: '[<spec-id>] [codes…] [-a | -p | -i]'
+argument-hint: '[<spec-id>] [<slice>] [codes…] [-a | -p | -i]'
 disable-model-invocation: true
 ---
 
@@ -13,13 +13,14 @@ Fix the findings in a spec's `REVIEW.md` and record what changed next to them.
 
 ## Step 1 — Parse command arguments
 
-The arguments are an optional spec identifier (see `../../guides/spec-identifiers.md`), then optional finding codes, then an optional mode flag. A finding code is `P`, `S`, or `C` followed by digits. If the first positional is shaped like a code, or a comma-separated list of codes, the spec identifier was omitted and every positional is a code; otherwise the first positional is the spec identifier and the rest are codes. Commas, spaces, or both separate codes. Match codes case-insensitively everywhere, and drop duplicates.
+The arguments are an optional spec identifier (see `../../guides/spec-identifiers.md`), then optional finding codes, then an optional mode flag. Take any slice number out first, wherever it sits, per **Picking the slice** in `../../guides/slices.md`. A finding code is `P`, `S`, or `C` followed by digits. If the first positional is shaped like a code, or a comma-separated list of codes, the spec identifier was omitted and every positional is a code; otherwise the first positional is the spec identifier and the rest are codes. Commas, spaces, or both separate codes. Match codes case-insensitively everywhere, and drop duplicates.
 
 `-a`, `-p`, `-i` pick this run's mode: `auto`, `plan`, `interactive`, per **Fix mode** in `../../guides/vocabulary.md`.
 
 Examples:
 - `/fix k3f9 C2 -p` — fixes only C2, in plan mode
 - `/fix p1,s2` — the spec comes from the branch or this session; fixes only P1 and S2
+- `/fix k3f9 2` — fixes every finding in slice 2's review
 
 Stop on any of these, with its message:
 
@@ -27,7 +28,7 @@ Stop on any of these, with its message:
 - More than one mode flag: "Conflicting flags: `<flag1>` and `<flag2>`. Pick one."
 - Any other flag: "Unknown flag `-x`. Supported flags: `-a (auto)`, `-p (plan)`, `-i (interactive)`."
 
-The step is done when every argument is accounted for as the spec identifier, a code, or the mode flag.
+The step is done when every argument is accounted for as the spec identifier, the slice number, a code, or the mode flag.
 
 ---
 
@@ -35,7 +36,7 @@ The step is done when every argument is accounted for as the spec identifier, a 
 
 Check the config per **Required keys** in `../../guides/config.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`. The mode is the flag if Step 1 found one, otherwise `commands.fix.mode`.
 
-The **review folder** is the spec folder. On a sliced spec, per `../../guides/slices.md`, it's the folder of the review the newest `/review completed` recorded, after the newest `/slice completed`: the folder of the slice its `Slice:` names, or the spec folder for the final review.
+The **review folder** is the work folder, per **Slice state** in `../../guides/slices.md`; on a sliced spec, pick the slice per **Picking the slice** there. A slice's fixes are made in its worktree, per **The slice's worktree** in that guide.
 
 Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in the review folder. For the final review, read every slice's `PLAN.md` instead. If `REVIEW.md` is empty or missing, stop: "No review found for `<spec-id>`. Run `/ptah:review <id>` first." If a code from the arguments isn't a finding in `REVIEW.md`, stop: "`<code>` isn't a finding in `REVIEW.md` for `<id>`. Findings: `<codes>`."
 
@@ -121,7 +122,7 @@ Cite a standard on the line of each fix it shaped. Every finding in `REVIEW.md` 
 
 Update `SPEC.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` per **Artifact ownership** in `RULES.md`.
 
-Append `/fix completed` to `.ptah/specs/<feature-name>/LOGS.md` per `../../guides/logs-format.md`, with the `Slice:` of the review it fixed, if any.
+Append `/fix completed` to `.ptah/specs/<feature-name>/LOGS.md` per `../../guides/logs-format.md`, with the `Slice:` of the review it fixed, if any. When that slice is still approved, per **Slice state** in `../../guides/slices.md`, offer the merge per **Merging a slice** there.
 
 ---
 
