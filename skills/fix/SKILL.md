@@ -22,11 +22,11 @@ Examples:
 - `/fix p1,s2` — the spec comes from the branch or this session; fixes only P1 and S2
 - `/fix k3f9 2` — fixes every finding in slice 2's review
 
-Stop on any of these, with its message:
+Stop on any of these, telling the user what's wrong and what's valid:
 
-- A positional after the spec identifier that isn't shaped like a code: "`<arg>` isn't a finding code. Codes look like `P1`, `S2`, `C3`."
-- More than one mode flag: "Conflicting flags: `<flag1>` and `<flag2>`. Pick one."
-- Any other flag: "Unknown flag `-x`. Supported flags: `-a (auto)`, `-p (plan)`, `-i (interactive)`."
+- A positional after the spec identifier that isn't shaped like a code: name it, and show what a code looks like (`P1`, `S2`, `C3`).
+- More than one mode flag: name the conflicting flags and ask for one.
+- Any other flag: name it, and list the supported flags: `-a` (auto), `-p` (plan), `-i` (interactive).
 
 The step is done when every argument is accounted for as the spec identifier, the slice number, a code, or the mode flag.
 
@@ -38,7 +38,7 @@ Check the config per **Required keys** in `../../guides/config.md`, then resolve
 
 The **review folder** is the work folder, per **Slice state** in `../../guides/slices.md`; on a sliced spec, pick the slice per **Picking the slice** there. A slice's fixes are made in its worktree, per **The slice's worktree** in that guide.
 
-Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in the review folder. For the final review, read every slice's `PLAN.md` instead. If `REVIEW.md` is empty or missing, stop: "No review found for `<spec-id>`. Run `/ptah:review <id>` first." If a code from the arguments isn't a finding in `REVIEW.md`, stop: "`<code>` isn't a finding in `REVIEW.md` for `<id>`. Findings: `<codes>`."
+Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in the review folder. For the final review, read every slice's `PLAN.md` instead. If `REVIEW.md` is empty or missing, stop: tell the user `<spec-id>` has no review yet and to run `/ptah:review <id>` first. If a code from the arguments isn't a finding in `REVIEW.md`, stop, naming the code and listing the findings `REVIEW.md` does hold for `<id>`.
 
 The **scope** is every finding in `REVIEW.md`, defects and judgements alike, or only the named codes when the arguments name any. A finding with `Same as: <code>` travels with the finding it names: either one in scope brings in the other. Every finding outside the scope is **deferred**. In every count this command shows or logs, leave out a `Same as:` finding when the finding it names is of the same kind, so each problem counts once.
 
@@ -52,9 +52,9 @@ The step is done when the mode is set and every finding in `REVIEW.md` is either
 
 ### Applying a finding
 
-Apply a finding's `Fix:` at its own `file:line` and at every location on its `Also at:` line. A `Same as:` finding gets no change of its own: the finding it names is fixed once, at the locations of both, using the named finding's `Fix:` even when the two disagree, since the earlier axis outranks the later.
+Apply a finding's `Fix:` at its own `file:line` and at every location on its `Also at:` line. A `Same as:` finding is fixed together with the finding it names, in one change at the locations of both, using the named finding's `Fix:` even when the two disagree, since the earlier axis outranks the later.
 
-Stay surgical: change only what the findings in scope document, with no refactoring of unrelated code and no improving what isn't broken. A fix that removes one failure mode but creates another is a trade: say so in the plan, the interactive prompt and the Fix Summary, and keep going, even in `auto`. While applying, post at most one short progress line per finding, such as `C1 done, running tests for C2…`, with no explanations.
+Stay surgical: change only what the findings in scope document, and leave the code around them as it is. A fix that removes one failure mode but creates another is a trade: say so in the plan, the interactive prompt and the Fix Summary, and keep going, even in `auto`. While applying, post at most one short progress line per finding, such as `C1 done, running tests for C2…`; explanations belong in the Fix Summary.
 
 Each of these is a **Stop and ask** from `RULES.md`, in every mode including `auto`:
 
@@ -70,8 +70,8 @@ In `plan` and `interactive`, the user can steer findings by code in a free-form 
 |---|---|
 | A different approach for a code | Replaces the finding's `Fix:` line. Recorded as user-directed. |
 | Ignore / skip | Finding moves to **Skipped**: ignored by user, plus any reason given. |
-| Already fixed | Finding moves to **Skipped**: already fixed (per user). Not re-verified. |
-| Drop instances, e.g. "S5: leave `api/b.ts:40`" | Those locations aren't fixed. The rest of the finding is applied and noted as dropped by user. |
+| Already fixed | Finding moves to **Skipped**: already fixed (per user). Taken on the user's word. |
+| Drop instances, e.g. "S5: leave `api/b.ts:40`" | Those locations stay as they are. The rest of the finding is applied and noted as dropped by user. |
 
 A directive for a code that isn't in scope, or one that's ambiguous about what to do, is a stop and ask.
 

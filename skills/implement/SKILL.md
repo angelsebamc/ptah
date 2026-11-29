@@ -17,15 +17,15 @@ Implement a spec's plan, and document what was built in `IMPLEMENTATION-SUMMARY.
 
 Take any slice number out of `$ARGUMENTS`, per **Picking the slice** in `../../guides/slices.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`. On a sliced spec, pick the slice per **Picking the slice**; its code is built in its worktree, per **The slice's worktree** in that guide.
 
-If `PLAN.md` in the work folder is empty or missing, stop and tell the user:
+If `PLAN.md` in the work folder is empty or missing, stop: tell the user `<spec-id>` has no plan yet and to run `/ptah:plan <id>` first.
 
-> "No plan found for `<spec-id>`. Run `/ptah:plan <id>` first."
+The step is done when you have the spec folder with a non-empty `PLAN.md` in its work folder, and on a sliced spec the slice folder and its worktree.
 
 ---
 
 ## Step 2 — Dispatch to the implementer subagent
 
-Invoke the `ptah:implementer` subagent. Its prompt must contain **only** these lines, with `<plugin-root>` per `../../guides/delegated-work.md`, plus the `Slice:` and `Worktree:` lines on a sliced spec:
+Invoke the `ptah:implementer` subagent. Its prompt is exactly these lines, with `<plugin-root>` per `../../guides/delegated-work.md`, plus the `Slice:` and `Worktree:` lines on a sliced spec:
 
 ```
 Implement the Ptah spec at .ptah/specs/<feature-name>/

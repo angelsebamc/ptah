@@ -17,9 +17,9 @@ Write the technical plan for a spec in `PLAN.md`, or on a sliced spec, for one s
 
 Take any slice number out of `$ARGUMENTS`, per **Picking the slice** in `../../guides/slices.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`.
 
-If `.ptah/specs/<feature-name>/SPEC.md` is empty or missing, stop and tell the user:
+If `.ptah/specs/<feature-name>/SPEC.md` is empty or missing, stop and tell the user no spec was found for `<spec-id>`.
 
-> "No spec found for `<spec-id>`."
+The step is done when `<spec-id>` resolves to a spec folder whose `SPEC.md` has content.
 
 ---
 
@@ -44,10 +44,14 @@ Slice: .ptah/specs/<feature-name>/slices/<nn>-<slug>/
 Worktree: <slice-worktree>
 ```
 
+The step is done when the architect returns its result.
+
 ---
 
 ## Step 4 — Handle the result
 
 Handle the result per **Handling the result** in `../../guides/delegated-work.md`. On `complete`, the artifact goes to `PLAN.md` in the work folder, and on a slice's first `/plan completed` the entry adds `Branch: <slice-branch>` and `Base commit: <base-commit>`.
 
-When `Open questions` isn't `none`, ask PLAN.md's **Open questions** in order once `/plan completed` is logged, and update `PLAN.md` to match each answer per **Artifact ownership** in `RULES.md`. A question the user defers stays in **Open questions**, with nothing logged for it. When `Concerns` isn't `none`, the hand-off adds a `Concerns` list with PLAN.md's **Concerns** copied verbatim.
+When `Open questions` isn't `none`, ask PLAN.md's **Open questions** in order once `/plan completed` is logged, and update `PLAN.md` to match each answer per **Artifact ownership** in `RULES.md`. A question the user defers stays in **Open questions** as written. When `Concerns` isn't `none`, the hand-off adds a `Concerns` list with PLAN.md's **Concerns** copied verbatim.
+
+The step is done when the hand-off is given, after every open question has been answered into `PLAN.md` or deferred.

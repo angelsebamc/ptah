@@ -13,11 +13,9 @@ Split a spec into vertical slices, get the user's approval on the list, and writ
 
 ## Step 1 — Resolve the spec
 
-Resolve `<spec-id>` per `../../guides/spec-identifiers.md`. If `.ptah/specs/<feature-name>/SPEC.md` is empty or missing, stop: "No spec found for `<spec-id>`."
+Resolve `<spec-id>` per `../../guides/spec-identifiers.md`. If `.ptah/specs/<feature-name>/SPEC.md` is empty or missing, stop and tell the user no spec was found for `<spec-id>`.
 
-Slicing starts from a commit, because the approval may discard plans and summaries that describe uncommitted code. If `git status --porcelain` shows anything outside `.ptah/`, stop:
-
-> "You have uncommitted work outside `.ptah/`. Commit or discard it first, then run `/ptah:slice <id>` again."
+Slicing starts from a commit, because the approval may discard plans and summaries that describe uncommitted code. If `git status --porcelain` shows anything outside `.ptah/`, stop, telling the user to commit or discard that work first and then run `/ptah:slice <id>` again.
 
 Re-slicing renumbers the slices, which would strand the branch and worktree of a slice in progress. If any slice is started but not merged, per **Slice state** in the slices guide, stop, naming those slices and telling the user to merge them first.
 
@@ -27,11 +25,11 @@ The step is done when you have the spec folder, its `SPEC.md` has content, nothi
 
 Read `SPEC.md` and see what the spec folder already holds: a flat spec's root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`, or an earlier slicing's folders and the state `LOGS.md` gives them.
 
-A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories and use cases. Make each one **vertical**: a thin path through every layer it needs (data, backend, UI), so the first slice puts the core rules in front of a real database and screen. Slicing by layer delays integration until the last slice, so never do it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
+A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories and use cases. Make each one **vertical**: a thin path through every layer it needs (data, backend, UI), so the first slice puts the core rules in front of a real database and screen and integration starts with it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
 
 Look up in the code only the facts that shape the cut: which layers a story touches, and what already exists. How to build a slice belongs to `/ptah:plan`.
 
-Give each slice a short title, **What to build** with the user stories it covers, and its **Criteria**: testable conditions, each one a spec acceptance criterion or the part of one that this slice proves. Write each slice **self-contained**, per the slices guide. Order the slices so each comes after every slice it builds on; among the slices free to go next, the riskiest rules come first. Give each slice its **Blocked by**, per the slices guide, so slices that don't build on each other can be worked at the same time.
+Give each slice a short title, **What to build** with the user stories it covers, and its **Criteria**: testable conditions, each one a spec acceptance criterion or the part of one that this slice proves. Write each slice **self-contained**, per the slices guide. Order the slices so each comes after every slice it builds on; among the slices free to go next, the riskiest rules come first. Give each slice its **Blocked by**, per the slices guide, so independent slices can be worked at the same time.
 
 The draft is done when every user story and acceptance criterion in `SPEC.md` is covered by at least one slice's **What to build** or **Criteria**, every slice is vertical (or the one preparatory refactor), fits one `/ptah:implement` run and is self-contained, and every slice's **Blocked by** names only lower-numbered slices it builds on.
 
