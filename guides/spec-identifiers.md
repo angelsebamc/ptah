@@ -9,9 +9,7 @@ Ptah names every spec folder one of two ways:
 
 `<slug>` is that name in kebab-case. If it's longer than 50 characters, cut it at the last `-` before the 50th character.
 
-`<repo>` is the name of the project's git root folder (the last path segment of `git rev-parse --show-toplevel`) in kebab-case. Outside a git repository, stop:
-
-> "Ptah names specs after the git repository. Run this command inside one."
+`<repo>` is the name of the repository's main checkout folder in kebab-case: the last path segment of the first `worktree` line that `git worktree list --porcelain` prints, which names the same folder from every worktree. Outside a git repository, stop, telling the user that Ptah names specs after the git repository, so the command has to run inside one.
 
 ## Ticket ids
 
@@ -28,7 +26,7 @@ A `<spec-id>` may be a bare code (`k3f9`), a prefixed code (`some-web-k3f9`), a 
 1. With no `<spec-id>`, get one per **When the identifier is omitted**.
 2. A folder in `.ptah/specs/` with exactly that name is the spec.
 3. Otherwise glob `.ptah/specs/<repo>-<spec-id>-*` if it has no `-`, or `.ptah/specs/<spec-id>-*` if it has one.
-4. One match is the spec. With several, stop, list them, and ask for the full folder name. With none, stop: "No spec found for `<spec-id>`."
+4. One match is the spec. With several, stop, list them, and ask for the full folder name. With none, stop, saying no spec matches `<spec-id>`.
 5. Offer the spec's branch per **Switching to the spec's branch**. Never skip this step.
 
 Commands call the resolved folder `<feature-name>`.
@@ -39,38 +37,25 @@ Take the spec from the first of these sources that gives one:
 
 1. **The git branch.** Take the part of `git branch --show-current` after the last `/`. It names a spec when, ignoring case, it is that spec's id (`<repo>-<code>` for a spec without a ticket, the ticket id for a ticket spec) or starts with that id followed by `-`. So `user/PROJ-45-csv-export` names `PROJ-45-add-csv-export`, and `PROJ-4-fix` doesn't. If it names more than one spec, stop, list them, and ask for the full folder name.
 2. **This session's last hand-off.** Use the `<id>` from the first line of the most recent Ptah hand-off in this conversation, `/<command> <id> <status>` (e.g. `/review PROJ-45 completed`), or `/<command> <id> <n> <status>` with a slice number, which you leave out (e.g. `/review k3f9 2 completed`). Skip a hand-off that starts `/review branch`: it names no spec.
-3. **The user picks.** If `.ptah/specs/` has no specs, stop: "No specs yet. Run `/ptah:spec` to start one." Otherwise ask, listing every spec by its display id and the rest of its folder name, specs without a ticket first, then wait for the reply and use it as `<spec-id>`:
-   > "Which spec? Reply with its id.
-   >
-   > These specs are available:
-   > - k3f9 user-login
-   > - PROJ-45 add-csv-export"
+3. **The user picks.** If `.ptah/specs/` has no specs, stop, saying there are none yet and pointing to `/ptah:spec` to start one. Otherwise ask the user to reply with a spec's id, listing every spec by its display id and the rest of its folder name (`k3f9 user-login`, `PROJ-45 add-csv-export`), specs without a ticket first. Wait for the reply and use it as `<spec-id>`.
 
 These three sources are the only ones: never guess from folder names or `LOGS.md` timestamps. When the branch or the hand-off gave the spec, tell the user before anything else which spec you're using and where it came from, naming the branch or saying it came from this session.
 
 ## Switching to the spec's branch
 
-Once a spec is resolved, whether from the command's argument or a source in **When the identifier is omitted**, skip this if the current branch already names it by the rule in **The git branch**. Otherwise look for local branches that name it by the same rule (`git branch --format='%(refname:short)'`):
+Once a spec is resolved, whether from the command's argument or a source in **When the identifier is omitted**, skip this if the current branch already names it by the rule in **The git branch**. Otherwise look for local branches that name it by the same rule (`git branch --format='%(refname:short)'`), and read `git worktree list --porcelain` to see where they're checked out, from each worktree's `worktree <path>` and `branch refs/heads/<branch>` lines. A matching branch checked out in another worktree means the spec is already being worked on there, one spec per worktree, so stop before asking anything, naming the branch and that worktree's path and telling the user to open that folder to work on it. Opening it is the user's move: never run `git worktree add` or `git worktree remove` for them.
 
-- **One:** ask whether to switch to it, naming the spec and the branch.
-- **More than one:** list them and ask which one to switch to, if any.
-- **None:** offer to create one per **Creating the spec's branch**.
+Otherwise offer the switch: with one matching branch, ask whether to switch to it, naming the spec and the branch; with several, list them and ask which one to switch to, if any; with none, offer to create one per **Creating the spec's branch**. When the user declines, stay on the current branch.
 
-When the user declines, stay on the current branch. Before switching, check `git status --porcelain`. With uncommitted changes, don't switch; stop:
-
-> "You have uncommitted changes on `<current-branch>`. Commit or stash them, then run `/ptah:<command> <id>` again."
-
-Otherwise run `git switch <branch>` and go on with the command.
+A switch needs a clean working tree. If `git status --porcelain` shows uncommitted changes, don't switch: stop, telling the user to commit or stash their changes on `<current-branch>`, then run `/ptah:<command> <id>` again. Otherwise run `git switch <branch>` and go on with the command.
 
 ## Creating the spec's branch
 
-If `git status --porcelain` shows uncommitted changes, don't offer: stay on the current branch. Otherwise:
+Offer this only on a clean working tree: if `git status --porcelain` shows uncommitted changes, stay on the current branch.
 
-1. Get the base with `git symbolic-ref --short refs/remotes/origin/HEAD`.
-2. Ask whether to create `<feature-name>` from that base, telling the user they can reply with another name or base instead. If step 1 failed there's no default, so ask which existing branch to base it on (e.g. `develop`), or whether to skip it.
-3. A name the user gives must start with the spec's id by the rule in **The git branch**: `user/PROJ-45-csv`, not `csv-export`. If it doesn't, say so and ask again.
-4. `<base-branch>` is the base without a leading `origin/`. Run `git fetch origin <base-branch>`. If it fails, show its error and ask whether to create the branch from the last fetched `origin/<base-branch>`, warning that it may be behind. On no, stop.
-5. Run `git switch --no-track -c <name> origin/<base-branch>` and go on with the command. If the switch fails, stop and show its error.
+The default is a branch named `<feature-name>`, cut from the base that `git symbolic-ref --short refs/remotes/origin/HEAD` prints. Ask whether to create it, telling the user they can reply with another name or base instead. If that command fails there's no default base, so ask which existing branch to base it on (e.g. `develop`), or whether to skip the branch. A name the user gives must start with the spec's id by the rule in **The git branch** (`user/PROJ-45-csv`, not `csv-export`); if it doesn't, say so and ask again.
+
+`<base-branch>` is the base without a leading `origin/`. Run `git fetch origin <base-branch>` so the branch starts from the latest base. If the fetch fails, show its error and ask whether to create the branch from the last fetched `origin/<base-branch>`, warning that it may be behind; on no, stop. Then run `git switch --no-track -c <name> origin/<base-branch>` and go on with the command. If the switch fails, stop and show its error.
 
 ## Displaying an identifier
 

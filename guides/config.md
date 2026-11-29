@@ -25,10 +25,6 @@ A command changes only the keys it writes and leaves every other key exactly as 
 
 ## Required keys
 
-A command that checks the config reads `.ptah/ptah.yml` and stops if the file is missing, isn't valid YAML, or lacks a required key:
+A command that checks the config reads `.ptah/ptah.yml` and stops when it can't run on it, telling the user what's wrong and what to run next.
 
-> "Ptah isn't set up for this project. Run `/ptah:init` first."
-
-It also stops if `commands.fix.mode` isn't one of the fix modes in [`vocabulary`](./vocabulary.md), or `commands.implement.review` is set to anything but `true` or `false`:
-
-> "Invalid `<key>` value `<value>` in `.ptah/ptah.yml`. Run `/ptah:init` to fix it."
+In a linked worktree (`git rev-parse --path-format=absolute --git-dir` and `--git-common-dir` differ), a missing file means `.ptah/` was kept out of git, so say so and name both fixes: `/ptah:init` here, or keep `.ptah/` in git.
