@@ -14,7 +14,7 @@ Your prompt contains a resolved spec folder path, such as `.ptah/specs/some-web-
 
 ## Step 1 — Read the context
 
-Read `<folder>/LOGS.md` first. If its last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, use cases, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
+Read `<folder>/LOGS.md` first. If its last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
 
 Then find the project's standards per `<plugin-root>/guides/project-standards.md`.
 
