@@ -22,7 +22,7 @@ Read the spec folder in this order:
 
 - `LOGS.md`, the session history. Every change entry after the last `/plan completed` is decided: the user's answers to `PLAN.md`'s open questions, and to your earlier questions after an `/implement paused`, approved deviations included. An entry named by a later `Corrects:` is superseded; go by the correction.
 - `PLAN.md`, what to build. If it's empty or missing, return `error`.
-- `SPEC.md`, the user stories, use cases and acceptance criteria.
+- `SPEC.md`, the user stories and acceptance criteria.
 - `refs/`: screenshots, mockups, schema snippets.
 - `IMPLEMENTATION-SUMMARY.md`, if an earlier run left one. Its **Changes after implementation** carries over into your summary.
 
