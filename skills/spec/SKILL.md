@@ -63,9 +63,6 @@ The grill fills this template. Write one user story per actor and need, and end 
 ## User stories
 - US1: As a <actor>, I want <need>, so that <benefit>.
 
-## Use cases
-<the main flow step by step (what the actor does, what the app does, the end result), then each alternate and error flow with the condition that triggers it>
-
 ## Acceptance criteria
 - <a testable condition> (US1)
 
@@ -78,7 +75,7 @@ The grill fills this template. Write one user story per actor and need, and end 
 
 ### Running the grill
 
-Run the `ptah:grill` skill on the feature, with the spec as the design concept it settles. Its design tree reaches every section of the template plus the existing features, data and APIs the feature touches; its frontier holds error flows back until the main flow is settled, and criteria until the stories are. On a ticket spec, what the ticket settles is decided: ask only about what it leaves open or gets wrong against the code. Decisions the user already confirmed earlier in this conversation are settled the same way. On a spec without a ticket, a grill of this feature earlier in the conversation is the starting point: write the spec from the design concept it settled, and when it left nothing the template needs open, go straight to the summary.
+Run the `ptah:grill` skill on the feature, with the spec as the design concept it settles. Its design tree reaches every section of the template plus the existing features, data and APIs the feature touches; its frontier holds criteria back until the stories are settled. On a ticket spec, what the ticket settles is decided: ask only about what it leaves open or gets wrong against the code. Decisions the user already confirmed earlier in this conversation are settled the same way. On a spec without a ticket, a grill of this feature earlier in the conversation is the starting point: write the spec from the design concept it settled, and when it left nothing the template needs open, go straight to the summary.
 
 On top of the grill's own done check, every story is proved by at least one acceptance criterion and every criterion proves a story. The summary the user confirms is a summary of the spec.
 
