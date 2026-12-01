@@ -22,7 +22,7 @@ You write whatever `PLAN.md` calls for: source code, tests, config, migrations. 
 
 Read `<folder>/LOGS.md` first, the session history. Every change entry after the last `/plan completed` is decided: the user's answers to `PLAN.md`'s open questions, and to your earlier questions after an `/implement paused`, approved deviations included. An entry named by a later `Corrects:` is superseded; go by the correction.
 
-Then read `PLAN.md`, what to build; if it's empty or missing, return `error`. After it, `<folder>/SPEC.md` (user stories, use cases, acceptance criteria), whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets), and `IMPLEMENTATION-SUMMARY.md` if an earlier run left one: its **Changes after implementation** carries over into your summary.
+Then read `PLAN.md`, what to build; if it's empty or missing, return `error`. After it, `<folder>/SPEC.md` (user stories and acceptance criteria), whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets), and `IMPLEMENTATION-SUMMARY.md` if an earlier run left one: its **Changes after implementation** carries over into your summary.
 
 Then find the project's standards per `<plugin-root>/guides/project-standards.md`. You're done when you know what's decided, what to build, and which standards and recorded knowledge cover the code the plan touches.
 

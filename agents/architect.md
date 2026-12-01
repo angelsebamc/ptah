@@ -16,7 +16,7 @@ On a sliced spec it also has `Slice: <slice-folder>`, the slice you plan, and `W
 
 ## Step 1 — Read the context
 
-Read `<folder>/LOGS.md` first. On a slice, go by the entries tagged with your slice's number: other slices run in parallel, so their entries sit between yours. If the last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, use cases, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
+Read `<folder>/LOGS.md` first. On a slice, go by the entries tagged with your slice's number: other slices run in parallel, so their entries sit between yours. If the last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
 
 On a slice, also read `<slice-folder>SLICE.md`, and the `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` of every slice it builds on, per **SLICE.md** in the slices guide, so the plan starts from what was actually built. Leave the other slices' files unread: their code may not be in your worktree. Reuse a design decision one of those plans made by linking to it per **Shared design** in the slices guide.
 
