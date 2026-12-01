@@ -106,7 +106,7 @@ Values used by `review` and `fix`.
 
 #### Finding codes
 
-Every finding carries a code: its axis's code letter plus a number, e.g. `P1`, `S2`, `C1`. Numbering restarts at 1 for each axis, in the order findings appear in the review. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
+Every finding carries a code: its axis's code letter plus a number, e.g. `P1`, `S2`, `C1`. Numbering restarts at 1 for each axis and runs through defects and judgements alike, in the order findings appear in the review; the kind belongs in the finding's heading. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
 
 ### Review verdict
 
