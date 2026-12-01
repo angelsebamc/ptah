@@ -47,7 +47,7 @@ Grill the developer relentlessly on what the feature must do. How to build it be
 
 ### What the spec holds
 
-The grill fills this template. Write one user story per actor and need, and end each acceptance criterion with the id of the story it proves. The `Source:` line is for a ticket spec only.
+The grill fills this template. The `Source:` line is for a ticket spec only.
 
 ```markdown
 # SPEC — <feature-name>
@@ -61,16 +61,18 @@ The grill fills this template. Write one user story per actor and need, and end 
 <The solution to the problem, from the user's perspective>
 
 ## User stories
+<A list of user stories, in this format:>
 - US1: As a <actor>, I want <need>, so that <benefit>.
 
 ## Acceptance criteria
-- <a testable condition> (US1)
+<Testable conditions, each ending with the id of the story it proves:>
+- <A testable condition> (US1)
 
 ## References
-<the files in refs/ and what each shows, or "none">
+<The files in refs/ and what each shows, or "none">
 
 ## Out of scope
-<what the feature deliberately leaves out>
+<What the feature deliberately leaves out>
 ```
 
 ### Running the grill
