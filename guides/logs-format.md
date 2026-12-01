@@ -16,18 +16,7 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 ## Rules
 
 1. **Heading** — `H2` (`##`), exact format: `#<n> — <YYYY-MM-DD HH:MM:SS> — /<command> <status>`
-   - `#<n>` is the entry's id: the number of `## ` headings in `LOGS.md` plus 1. Never write one from memory or work it out from earlier entries. Get it from the shell, with `<log>` the spec's `LOGS.md` path:
-
-     ```
-     # POSIX
-     echo $(( $(cat <log> 2>/dev/null | grep -c '^## ') + 1 ))
-
-     # PowerShell
-     if (Test-Path <log>) { @(Select-String -Path <log> -Pattern '^## ').Count + 1 } else { 1 }
-     ```
-
-   - The timestamp is 24-hour local time, e.g. `2026-05-08 14:32:07`, taken from the shell: `date '+%Y-%m-%d %H:%M:%S'` (POSIX) or `Get-Date -Format 'yyyy-MM-dd HH:mm:ss'` (PowerShell). Never write one from memory or copy it from an earlier entry
-   - Get the id and the timestamp right before appending, in the same step
+   - `#<n>` is the entry's id: the number of `## ` headings in `LOGS.md` plus 1. The timestamp is 24-hour local time, e.g. `2026-05-08 14:32:07`. Never write either yourself: the command in **Appending an entry** below fills both in
    - `<status>` is a **command status** from `vocabulary.md`
    - An entry written before ids has no `#<n>`; refer to it by its timestamp
 2. **Body** — unordered list (`-`), one field per line, in the order defined below
@@ -59,7 +48,34 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 | `Slice` | a slice number, digits only |
 | `Slices` | a count |
 | `Done` | comma-separated slice numbers, or `none` |
-| `Base commit` | the full commit id from `git rev-parse HEAD` |
+| `Branch` | a branch name, as `git branch --show-current` prints it |
+| `Base commit`, `Commit` | a full commit id, as `git rev-parse` prints it |
+
+---
+
+## Appending an entry
+
+Write every entry, command or change, with one of these commands, run from the project root with `<log>` the spec's `LOGS.md` path. It appends the whole entry, id, timestamp and the blank line before it included, in one write, so two sessions working on the same spec never interleave their entries.
+
+Between the markers goes the entry as it reads after the timestamp: the first line is `/<command> <status>` or `change`, then one `- <field>: <value>` line per field.
+
+```sh
+# POSIX
+log='<log>'; entry=$(cat <<'PTAH'
+/<command> <status>
+- <field>: <value>
+PTAH
+); n=$(( $(grep -c '^## ' "$log" 2>/dev/null) + 1 )); ts=$(date '+%Y-%m-%d %H:%M:%S'); sep=''; [ -s "$log" ] && sep='\n'; printf "$sep## #%s — %s — %s\n" "$n" "$ts" "$entry" >> "$log"
+```
+
+```powershell
+# PowerShell: '@ stays at the start of its line
+$log = '<log>'; $entry = @'
+/<command> <status>
+- <field>: <value>
+'@
+$p = [IO.Path]::Combine((Get-Location).Path, $log); $n = 1; $sep = ''; if (Test-Path $p) { $n = @(Select-String -Path $p -Pattern '^## ').Count + 1; if ((Get-Item $p).Length -gt 0) { $sep = "`n" } }; $d = [char]0x2014; $ts = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'; [IO.File]::AppendAllText($p, "$sep## #$n $d $ts $d $($entry -replace "`r", '')`n", (New-Object Text.UTF8Encoding $false))
+```
 
 ---
 
@@ -72,7 +88,7 @@ These two have the same fields whichever command wrote them.
 - Progress (one line — what's finished so far, or `none`)
 - Files touched
 
-Written by `/plan` and `/implement` when their subagent returns `needs-input`. The user's answers follow as `decision` / `deviation` / `scope-change` change entries, and a re-run picks up from there. An answer the user can't give yet starts its `What:` with the `not-answered-yet:` marker.
+Written when a subagent returns `needs-input`. The user's answers follow as `decision` / `deviation` / `scope-change` change entries, and a re-run picks up from there. An answer the user can't give yet starts its `What:` with the `not-answered-yet:` marker.
 
 ### `/<command> failed`
 - Reason (one line)
@@ -103,7 +119,7 @@ Each value takes its shape from **Value shapes** above. Any `completed` entry ma
 - Key decisions
 - Open questions
 - Concerns
-- Base commit (a slice's first `/plan completed` only)
+- Branch, Base commit (a slice's first `/plan completed` only)
 
 ### `/implement completed`
 - Summary
@@ -126,6 +142,10 @@ Each value takes its shape from **Value shapes** above. Any `completed` entry ma
 - Skipped by user (includes findings marked already fixed)
 - Deferred (findings left out by the codes given)
 - New issues found
+
+### `/merge completed`
+- Branch (the slice branch that was merged)
+- Commit (the spec branch's tip after the merge)
 
 ---
 
