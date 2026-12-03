@@ -91,11 +91,11 @@ Values used by `review` and `fix`.
 
 ### Review axis
 
-| Value | Code letter | Checks |
+| Value | Code prefix | Checks |
 |---|---|---|
-| `spec` | `P` | The code does what the spec (`SPEC.md`, or the ticket) says: acceptance criteria, behaviour, out of scope |
-| `standards` | `S` | The code follows the project's documented standards and recorded knowledge, and has no code smells |
-| `correctness` | `C` | The code works: logic, edge cases, failure paths, security, data integrity, performance, tests |
+| `spec` | `SP` | The code does what the spec (`SPEC.md`, or the ticket) says: acceptance criteria, behaviour, out of scope |
+| `standards` | `ST` | The code follows the project's documented standards and recorded knowledge, and has no code smells |
+| `correctness` | `CO` | The code works: logic, edge cases, failure paths, security, data integrity, performance, tests |
 
 ### Finding kind
 
@@ -106,7 +106,7 @@ Values used by `review` and `fix`.
 
 #### Finding codes
 
-Every finding carries a code: its axis's code letter plus a number, e.g. `P1`, `S2`, `C1`. Numbering restarts at 1 for each axis and runs through defects and judgements alike, in the order findings appear in the review; the kind belongs in the finding's heading. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
+Every finding carries a code: its axis's code prefix plus a number, e.g. `SP1`, `ST2`, `CO1`. Numbering restarts at 1 for each axis and runs through defects and judgements alike, in the order findings appear in the review; the kind belongs in the finding's heading. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
 
 ### Review verdict
 

@@ -111,7 +111,7 @@ Base: <base>
 
 ## Step 6 — Check the results
 
-Check each result against every rule in `../../guides/result-format.md`. A reviewer's result is also malformed if its `Axis:` isn't the axis it was dispatched with, its status is anything but `complete` or `error`, or its codes don't use its axis's letter.
+Check each result against every rule in `../../guides/result-format.md`. A reviewer's result is also malformed if its `Axis:` isn't the axis it was dispatched with, its status is anything but `complete` or `error`, or its codes don't use its axis's prefix.
 
 The review goes on only when every axis returned a well-formed `complete`. A review missing an axis would look complete when it isn't, so if any result is `error` or malformed, write no `REVIEW.md`. On `spec`, append `/review failed` per `../../guides/logs-format.md`, with a `Reason:` that names each failed axis and why. Hand off as failed, naming the same, and if a result was malformed, offer to show the raw response.
 

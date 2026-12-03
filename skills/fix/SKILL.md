@@ -13,17 +13,17 @@ Fix the findings in a spec's `REVIEW.md` and record what changed next to them.
 
 ## Step 1 — Parse command arguments
 
-The arguments are an optional spec identifier (see `../../guides/spec-identifiers.md`), then optional finding codes, then an optional mode flag. A finding code is `P`, `S`, or `C` followed by digits. If the first positional is shaped like a code, or a comma-separated list of codes, the spec identifier was omitted and every positional is a code; otherwise the first positional is the spec identifier and the rest are codes. Commas, spaces, or both separate codes. Match codes case-insensitively everywhere, and drop duplicates.
+The arguments are an optional spec identifier (see `../../guides/spec-identifiers.md`), then optional finding codes, then an optional mode flag. A finding code is `SP`, `ST`, or `CO` followed by digits. If the first positional is shaped like a code, or a comma-separated list of codes, the spec identifier was omitted and every positional is a code; otherwise the first positional is the spec identifier and the rest are codes. Commas, spaces, or both separate codes. Match codes case-insensitively everywhere, and drop duplicates.
 
 `-a`, `-p`, `-i` pick this run's mode: `auto`, `plan`, `interactive`, per **Fix mode** in `../../guides/vocabulary.md`.
 
 Examples:
-- `/fix k3f9 C2 -p` — fixes only C2, in plan mode
-- `/fix p1,s2` — the spec comes from the branch or this session; fixes only P1 and S2
+- `/fix k3f9 CO2 -p` — fixes only CO2, in plan mode
+- `/fix sp1,st2` — the spec comes from the branch or this session; fixes only SP1 and ST2
 
 Stop on any of these, with its message:
 
-- A positional after the spec identifier that isn't shaped like a code: "`<arg>` isn't a finding code. Codes look like `P1`, `S2`, `C3`."
+- A positional after the spec identifier that isn't shaped like a code: "`<arg>` isn't a finding code. Codes look like `SP1`, `ST2`, `CO3`."
 - More than one mode flag: "Conflicting flags: `<flag1>` and `<flag2>`. Pick one."
 - Any other flag: "Unknown flag `-x`. Supported flags: `-a (auto)`, `-p (plan)`, `-i (interactive)`."
 
@@ -49,7 +49,7 @@ The step is done when the mode is set and every finding in `REVIEW.md` is either
 
 Apply a finding's `Fix:` at its own `file:line` and at every location on its `Also at:` line. A `Same as:` finding gets no change of its own: the finding it names is fixed once, at the locations of both, using the named finding's `Fix:` even when the two disagree, since the earlier axis outranks the later.
 
-Stay surgical: change only what the findings in scope document, with no refactoring of unrelated code and no improving what isn't broken. A fix that removes one failure mode but creates another is a trade: say so in the plan, the interactive prompt and the Fix Summary, and keep going, even in `auto`. While applying, post at most one short progress line per finding, such as `C1 done, running tests for C2…`, with no explanations.
+Stay surgical: change only what the findings in scope document, with no refactoring of unrelated code and no improving what isn't broken. A fix that removes one failure mode but creates another is a trade: say so in the plan, the interactive prompt and the Fix Summary, and keep going, even in `auto`. While applying, post at most one short progress line per finding, such as `CO1 done, running tests for CO2…`, with no explanations.
 
 Each of these is a **Stop and ask** from `RULES.md`, in every mode including `auto`:
 
@@ -59,14 +59,14 @@ Each of these is a **Stop and ask** from `RULES.md`, in every mode including `au
 
 ### Directives by code
 
-In `plan` and `interactive`, the user can steer findings by code in a free-form reply, several per message, e.g. "C2: use the existing validator instead. ignore S1. P3 is already fixed."
+In `plan` and `interactive`, the user can steer findings by code in a free-form reply, several per message, e.g. "CO2: use the existing validator instead. ignore ST1. SP3 is already fixed."
 
 | Directive | Effect |
 |---|---|
 | A different approach for a code | Replaces the finding's `Fix:` line. Recorded as user-directed. |
 | Ignore / skip | Finding moves to **Skipped**: ignored by user, plus any reason given. |
 | Already fixed | Finding moves to **Skipped**: already fixed (per user). Not re-verified. |
-| Drop instances, e.g. "S5: leave `api/b.ts:40`" | Those locations aren't fixed. The rest of the finding is applied and noted as dropped by user. |
+| Drop instances, e.g. "ST5: leave `api/b.ts:40`" | Those locations aren't fixed. The rest of the finding is applied and noted as dropped by user. |
 
 A directive for a code that isn't in scope, or one that's ambiguous about what to do, is a stop and ask.
 
@@ -93,20 +93,20 @@ Append a Fix Summary to `REVIEW.md`, in this format:
 <auto | plan | interactive>
 
 ### Fixed
-- [x] P1 — <title> — <brief note on how it was fixed>
-- [x] C1 — <title> — <brief note> (trades <old failure mode> for <new>)
-- [x] C2 — <title> — <brief note> (user-directed: <the approach given>)
-- [x] S2 — <title> — <brief note> (dropped by user: <file:line>, …)
-- [x] C4 — <title> — <brief note> (per <file>:<line>: <the standard>)
-- [x] S3 — <title> — fixed with C1
+- [x] SP1 — <title> — <brief note on how it was fixed>
+- [x] CO1 — <title> — <brief note> (trades <old failure mode> for <new>)
+- [x] CO2 — <title> — <brief note> (user-directed: <the approach given>)
+- [x] ST2 — <title> — <brief note> (dropped by user: <file:line>, …)
+- [x] CO4 — <title> — <brief note> (per <file>:<line>: <the standard>)
+- [x] ST3 — <title> — fixed with CO1
 
 ### Skipped
-- [ ] S1 — <title> — ignored by user<: reason, if given>
-- [ ] P3 — <title> — already fixed (per user)
+- [ ] ST1 — <title> — ignored by user<: reason, if given>
+- [ ] SP3 — <title> — already fixed (per user)
 <"None" if every in-scope finding was applied.>
 
 ### Deferred
-- [ ] P2 — <title> — deferred: not named this run
+- [ ] SP2 — <title> — deferred: not named this run
 <"None" if no codes were given.>
 
 ### New issues found during fix
