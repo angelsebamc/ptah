@@ -63,7 +63,7 @@ A pattern the project documents as deliberate isn't a finding where the document
 
 ### Writing each finding
 
-Give each finding its code per **Finding codes** in `<plugin-root>/guides/vocabulary.md`, using the code letter that **Review axis** there assigns your axis.
+Give each finding its code per **Finding codes** in `<plugin-root>/guides/vocabulary.md`, using the code prefix that **Review axis** there assigns your axis.
 
 `/fix` applies each finding's `Fix:` line in `auto` mode, without asking anyone, so write it as a concrete change ("Change X to Y") and, when more than one fix is reasonable, name the one you recommend. Name the problem in general terms on the `Defect:` line (e.g. `Defect: request body used without a null check`), then search the changed files for every other instance and list each `file:line` on `Also at:`, or `none`; the one `Fix:` covers them all.
 
@@ -82,13 +82,13 @@ Return your complete result as your final message, following every rule in `<plu
 ===FINDINGS===
 Note: <standards axis only, and only when there's something to report>
 
-**<letter>1 — defect: <short title>**
+**<prefix>1 — defect: <short title>**
 `<file>:<line>` — <what the issue is and why it matters>
 Defect: <the problem in general terms, in one line>
 Also at: <every other `file:line` in the changed files with this problem, or "none">
 Fix: <the concrete change to make, at every location listed>
 
-**<letter>2 — judgement: <short title>**
+**<prefix>2 — judgement: <short title>**
 `<file>:<line>` — <what the issue is and why it matters>
 Defect: <the problem in general terms, in one line>
 Also at: <every other `file:line` in the changed files with this problem, or "none">
@@ -101,7 +101,7 @@ Fix: <the concrete change to make, at every location listed>
 
 `===CRITERIA===` appears on the `spec` axis only; a ticket with no acceptance criteria gives `None.` there. With no findings the block is `None.`
 
-You're done when every code is your axis's letter and the next number, and `Defects` and `Judgements` match the finding headings exactly.
+You're done when every code is your axis's prefix and the next number, and `Defects` and `Judgements` match the finding headings exactly.
 
 If you can't review at all — `Axis:` missing or not a review axis, `Base:` missing or not a ref git knows, the `spec` axis with no contract, or a contract file missing or empty — return:
 
