@@ -111,7 +111,7 @@ Base: <base>
 
 ## Step 6 — Check the results
 
-Check each result against every rule in `../../guides/result-format.md`. A reviewer's result is also malformed if its `Axis:` isn't the axis it was dispatched with, its status is anything but `complete` or `error`, or its codes don't use its axis's prefix.
+Check each result against every rule in `../../guides/result-format.md`. A reviewer's result is also malformed if its `Axis:` isn't the axis it was dispatched with, or its status is anything but `complete` or `error`.
 
 The review goes on only when every axis returned a well-formed `complete`. A review missing an axis would look complete when it isn't, so if any result is `error` or malformed, write no `REVIEW.md`. On `spec`, append `/review failed` per `../../guides/logs-format.md`, with a `Reason:` that names each failed axis and why. Hand off as failed, naming the same, and if a result was malformed, offer to show the raw response.
 
@@ -151,13 +151,15 @@ Reviewed against: <`SPEC.md` | ticket [<ticket-id>](<ticket-url>), saved in `TIC
 
 On `branch`, leave out the Summary's Spec line and the **Acceptance criteria check**, and the Spec section reads: "No spec available: the spec axis was skipped."
 
-**Findings** go in as each axis returned them, never re-ranked across axes. The one change allowed is for a duplicate: when two findings on different axes describe the same problem at the same code, keep both and add `Same as: <code>` as the last line of the one on the later axis (spec, then standards, then correctness), naming the earlier one, so it gets fixed once.
+**Findings** go in as each axis returned them, never re-ranked across axes. Give each finding its code per **Finding codes** in `../../guides/vocabulary.md`, and turn the numbers the criteria check mentions into the same codes.
 
-**Acceptance criteria check** is the spec reviewer's own, copied as it returned it. If it leaves out a criterion of `SPEC.md`, or of `TICKET.md` on `ticket`, the spec result is malformed: go back to Step 6's failure. A ticket with no acceptance criteria gets the single line "The ticket lists no acceptance criteria."
+When two findings on different axes describe the same problem at the same place in the code, keep both and add `Same as: <code>` as the last line of the one on the later axis (spec, then standards, then correctness), naming the earlier one, so it gets fixed once.
+
+**Acceptance criteria check** is the spec reviewer's own, copied as it returned it apart from the codes. If it leaves out a criterion of `SPEC.md`, or of `TICKET.md` on `ticket`, the spec result is malformed: go back to Step 6's failure. A ticket with no acceptance criteria gets the single line "The ticket lists no acceptance criteria."
 
 **Verdict** is per **Review verdict** in `../../guides/vocabulary.md`, from the defects across all the axes. Its `<n>` leaves out a defect whose `Same as:` names another defect; the Summary's per-axis counts still include it.
 
-`REVIEW.md` is done when every finding from every axis appears exactly once, in the order its axis returned it, and the counts and verdict agree with them.
+`REVIEW.md` is done when every finding from every axis appears exactly once, in the order its axis returned it, its code is its axis's prefix and its position in that axis, and the counts and verdict agree with them.
 
 ---
 
