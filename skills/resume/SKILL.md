@@ -52,6 +52,6 @@ Where you are: <one-line synthesis>
 
 The synthesis is one sentence built from the last command entry: what just happened, e.g. "Code review done with 3 defects." What it must also carry depends on that entry:
 
-- `Manual steps:`: name them.
+- `Manual steps:` other than `none`: name them.
 - `paused`: name what it's blocked on, how many answers the change entries after it have logged, and the command to re-run to continue. An answer whose `What:` starts with `not-answered-yet:` doesn't count until a later entry answers the same question; name that question and what the user needs to do before re-running.
 - `failed`: give the reason and the command to re-run. For a failed `/ptah:implement`, add that code may have changed on disk.
