@@ -18,7 +18,7 @@ The `<status>` in a `LOGS.md` command entry heading: `## #<n> â€” <timestamp> â€
 |---|---|---|
 | `completed` | The command produced its artifact, or for `/merge`, merged the slice | The command finishes normally |
 | `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`, `merge`) |
-| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a malformed result |
+| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem |
 
 ### Change type
 
@@ -74,6 +74,14 @@ The `[<tag>]` on each question a subagent returns with `needs-input`: the change
 | `decision` | The answer is a choice the subagent can't make alone |
 | `deviation` | The answer approves or rejects diverging from the spec or plan |
 | `scope-change` | The answer adds to, removes from, or moves something out of scope |
+
+### Unreadable value
+
+Written in a `LOGS.md` field in place of a value the dispatcher couldn't read from a subagent result.
+
+| Value | Meaning |
+|---|---|
+| `unreadable` | The field was missing from the result, or its value couldn't be read |
 
 ### Claim marker
 
