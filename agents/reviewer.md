@@ -62,7 +62,7 @@ A pattern the project documents as deliberate isn't a finding where the document
 
 ### Writing each finding
 
-Number your findings 1, 2, 3… in the order you write them, defects and judgements alike. `/review` turns each number into the finding's code.
+Number your findings 1, 2, 3… in the order you write them, defects and judgements alike.
 
 `/fix` applies each finding's `Fix:` line in `auto` mode, without asking anyone, so write it as a concrete change ("Change X to Y") and, when more than one fix is reasonable, name the one you recommend. Name the problem in general terms on the `Defect:` line (e.g. `Defect: request body used without a null check`), then search the changed files for every other instance and list each `file:line` on `Also at:`, or `none`; the one `Fix:` covers them all.
 
