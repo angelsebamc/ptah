@@ -15,10 +15,10 @@ An answer the user can't give yet because it needs something outside Ptah, such 
 
 ## Handling the result
 
-First check the subagent's result against every rule in [`the result format`](./result-format.md). Then act on its status:
+First check the subagent's result against every rule in [`the result format`](./result-format.md), sorting each problem as fatal or recoverable per its **Malformed results**. A fatal problem gets one re-send: message the same subagent with SendMessage, say what was wrong, and ask for its whole result again. Its context is still there, so this costs far less than a new run. Check the re-sent result the same way, then apply the recoverable corrections, listing each in the entry's `Result corrections:` along with any re-send, and act on its status:
 
-- **`complete`:** write the artifact block verbatim to the spec folder, then append `/<command> completed` per [`the logs format`](./logs-format.md), copying the result's fields.
-- **`needs-input`:** run the loop above, copying the result's fields verbatim into the `/<command> paused` entry. Ask the `### Questions` in the order returned. Reword one if it reads better, but every question reaches the user whole: never answer, soften, or drop one. Each names who does each thing: you (the user) or the agent.
-- **`error`, or a malformed result:** write no artifact, append `/<command> failed`, and hand off as failed. If the result was malformed, offer to show the raw response.
+- **`complete`:** write the artifact block verbatim to the spec folder, then append `/<command> completed` per [`the logs format`](./logs-format.md), copying the result's fields as corrected.
+- **`needs-input`:** run the loop above, copying the result's fields as corrected into the `/<command> paused` entry. Ask the `### Questions` in the order returned. Reword one if it reads better, but every question reaches the user whole: never answer, soften, or drop one. Each names who does each thing: you (the user) or the agent.
+- **`error`, or a result still fatal after the re-send:** write no artifact, append `/<command> failed`, and hand off as failed. If the result was malformed, offer to show the raw response.
 
-Then hand off per the result format.
+Then hand off per the result format. When the entry has `Result corrections:`, the key facts say what was corrected.

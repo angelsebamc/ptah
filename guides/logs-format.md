@@ -54,7 +54,10 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 | `Mode` | a fix mode from `vocabulary.md` |
 | `Verdict` | a verdict from `vocabulary.md` that is valid for the command |
 | `Skipped by user`, `Deferred` | a count, or `none` |
-| `Manual steps` | comma-separated, each item one action the user takes before continuing, such as restarting a local service or renaming a file before handing it on |
+| `Manual steps` | `none`, or comma-separated, each item one action the user takes before continuing, such as restarting a local service or renaming a file before handing it on |
+| `Result corrections` | comma-separated, each item one correction the dispatcher made to a subagent's result, per **Malformed results** in [`result-format.md`](./result-format.md) |
+
+A field copied from a subagent result reads `unreadable` instead when the dispatcher couldn't read it. A `completed` or `paused` entry written from a subagent result ends with `Result corrections:` when the dispatcher corrected that result, and leaves it out otherwise.
 
 ---
 
@@ -72,13 +75,13 @@ Written by `/plan` and `/implement` when their subagent returns `needs-input`. T
 ### `/<command> failed`
 - Reason (one line)
 
-Written when a subagent returns `error` or a malformed result. No artifact is written for a failed run. For `/review`, the Reason names each axis that failed.
+Written when a subagent returns `error` or a result with a fatal problem. No artifact is written for a failed run. For `/review`, the Reason names each axis that failed.
 
 ---
 
 ## `completed` — per-command fields (required, in order)
 
-Each value takes its shape from **Value shapes** above. Any `completed` entry may add `Manual steps:` as its last field. Leave it out when there are none.
+Each value takes its shape from **Value shapes** above.
 
 ### `/spec completed`
 - Feature
@@ -94,6 +97,7 @@ Each value takes its shape from **Value shapes** above. Any `completed` entry ma
 - Key decisions
 - Open questions
 - Concerns
+- Manual steps
 
 ### `/implement completed`
 - Summary
@@ -101,6 +105,7 @@ Each value takes its shape from **Value shapes** above. Any `completed` entry ma
 - Files modified (count)
 - Deviations from plan
 - Known issues
+- Manual steps
 
 ### `/review completed`
 - Spec
@@ -152,6 +157,7 @@ All fields are required, in the order shown, except `Corrects:`, which every `co
 - Key decisions: reuse existing form component
 - Open questions: none
 - Concerns: none
+- Manual steps: none
 
 ## #3 — 2026-04-23 14:22:18 — /implement paused
 - Blocked on: whether archived accounts count toward net worth
@@ -171,6 +177,7 @@ All fields are required, in the order shown, except `Corrects:`, which every `co
 - Files modified: 4
 - Deviations from plan: yes — see change entries above
 - Known issues: no
+- Manual steps: none
 
 ## #6 — 2026-04-23 16:40:12 — change
 - Trigger: user-request

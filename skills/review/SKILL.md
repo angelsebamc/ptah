@@ -111,9 +111,9 @@ Base: <base>
 
 ## Step 6 — Check the results
 
-Check each result against every rule in `../../guides/result-format.md`. A reviewer's result is also malformed if its `Axis:` isn't the axis it was dispatched with, or its status is anything but `complete` or `error`.
+Check each result per **Handling the result** in `../../guides/delegated-work.md`, up to acting on its status. A reviewer's result also has a fatal problem if its `Axis:` isn't the axis it was dispatched with, or its status is anything but `complete` or `error`.
 
-The review goes on only when every axis returned a well-formed `complete`. A review missing an axis would look complete when it isn't, so if any result is `error` or malformed, write no `REVIEW.md`. On `spec`, append `/review failed` per `../../guides/logs-format.md`, with a `Reason:` that names each failed axis and why. Hand off as failed, naming the same, and if a result was malformed, offer to show the raw response.
+The review goes on only when every axis returned a `complete` with no fatal problem. A review missing an axis would look complete when it isn't, so if any result is `error` or still fatal, write no `REVIEW.md`. On `spec`, append `/review failed` per `../../guides/logs-format.md`, with a `Reason:` that names each failed axis and why. Hand off as failed, naming the same, and if a result was malformed, offer to show the raw response.
 
 ---
 
@@ -155,7 +155,7 @@ On `branch`, leave out the Summary's Spec line and the **Acceptance criteria che
 
 When two findings on different axes describe the same problem at the same place in the code, keep both and add `Same as: <code>` as the last line of the one on the later axis (spec, then standards, then correctness), naming the earlier one, so it gets fixed once.
 
-**Acceptance criteria check** is the spec reviewer's own, copied as it returned it apart from the codes. If it leaves out a criterion of `SPEC.md`, or of `TICKET.md` on `ticket`, the spec result is malformed: go back to Step 6's failure. A ticket with no acceptance criteria gets the single line "The ticket lists no acceptance criteria."
+**Acceptance criteria check** is the spec reviewer's own, copied as it returned it apart from the codes. If it leaves out a criterion of `SPEC.md`, or of `TICKET.md` on `ticket`, the spec result has a fatal problem: handle it per Step 6. A ticket with no acceptance criteria gets the single line "The ticket lists no acceptance criteria."
 
 **Verdict** is per **Review verdict** in `../../guides/vocabulary.md`, from the defects across all the axes. Its `<n>` leaves out a defect whose `Same as:` names another defect; the Summary's per-axis counts still include it.
 
@@ -165,6 +165,6 @@ When two findings on different axes describe the same problem at the same place 
 
 ## Step 8 — Log and hand off
 
-On `spec`, append `/review completed` per `../../guides/logs-format.md`: each axis's counts from its result, `Acceptance criteria:` counted from the criteria check, and the verdict.
+On `spec`, append `/review completed` per `../../guides/logs-format.md`: each axis's counts from its result, `Acceptance criteria:` counted from the criteria check, the verdict, and any `Result corrections:`, each naming its axis.
 
 Hand off per `../../guides/result-format.md`, with the base among the key facts, plus `Ticket: <ticket-id>` on `ticket`. On `ticket` or `branch` there's no spec for `/ptah:fix` to work from, so a `Next:` never recommends it.

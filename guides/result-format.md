@@ -38,16 +38,18 @@ The subagent's final message:
 
 ### Malformed results
 
-The dispatcher reads the result from `===RESULT===` to the first `===END===` and ignores anything before or after it. A result is malformed when that content is wrong: `Status:` missing, a required field missing, a value outside its vocabulary, a missing artifact block on `complete`, a question without a valid **question tag**, or no `===END===`, which means the result was cut off. `Status:` written after another bullet doesn't make it malformed.
+The dispatcher reads the result from `===RESULT===` to the first `===END===` and ignores anything before or after it. Each way that content breaks the rules above is either fatal or recoverable.
 
-The dispatcher never guesses or patches a malformed result. It treats it exactly like `Status: error`: logs a `failed` entry with `Reason: malformed result — <what was wrong>`, writes no artifact.
+A problem is **fatal** only when the dispatcher can't act on the result: no `===END===`, which means the result was cut off; no `Status:`, or one outside its vocabulary; no artifact block on `complete`; or no question on `needs-input`. A dispatching skill may name more. A result still fatal after its re-send, per **Handling the result** in [`delegated-work.md`](./delegated-work.md), is logged as `failed` with `Reason: malformed result — <what was wrong>`.
+
+Every other problem is **recoverable**: the dispatcher reads past it and goes on. It drops an extra field or section, logs fields in their defined order, and writes a fixed value that differs only in case or quoting as `vocabulary.md` spells it. A field that's missing, or whose value can't be read, such as one outside its vocabulary or spanning lines, is logged as `unreadable`. A question without a valid **question tag** still reaches the user, and its answer is logged as a `decision`. These corrections only change how the result is read: the dispatcher never invents a value, and artifact blocks are still written verbatim.
 
 ### Per-command fields
 
 | Subagent | `complete` fields | `needs-input` fields | Artifact block |
 |---|---|---|---|
-| `architect` | Approach, Key decisions, Open questions, Concerns | Blocked on, Progress, Files touched | `===PLAN.md===` |
-| `implementer` | Summary, Files created, Files modified, Deviations from plan, Known issues | Blocked on, Progress, Files touched | `===IMPLEMENTATION-SUMMARY.md===` |
+| `architect` | Approach, Key decisions, Open questions, Concerns, Manual steps | Blocked on, Progress, Files touched | `===PLAN.md===` |
+| `implementer` | Summary, Files created, Files modified, Deviations from plan, Known issues, Manual steps | Blocked on, Progress, Files touched | `===IMPLEMENTATION-SUMMARY.md===` |
 | `reviewer` | Axis, Defects, Judgements | — | `===FINDINGS===`, plus `===CRITERIA===` on the `spec` axis |
 
 `error` always carries exactly one field: `Reason: <one line>`.
@@ -92,4 +94,4 @@ A command's skill may name a list for its hand-off. It goes after the key facts 
 
 A `/review` with no Ptah spec has no `<id>`: its first line is `/review branch <branch> <status>`.
 
-When the command's `completed` entry has `Manual steps:`, the hand-off lists them in the same form under `Manual steps`, last before `Next:`.
+When the command's `completed` entry has `Manual steps:` other than `none`, the hand-off lists them in the same form under `Manual steps`, last before `Next:`.
