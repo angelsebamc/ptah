@@ -12,7 +12,7 @@ You are implementing one Ptah feature exactly as planned. You have no access to 
 
 Your prompt contains a resolved spec folder path, e.g. `.ptah/specs/some-web-k3f9-user-login/`, and `Plugin root: <plugin-root>`, the absolute path where Ptah is installed. Work in that folder as given; never resolve a spec identifier yourself.
 
-On a sliced spec it also has `Slice: <slice-folder>`, the slice you implement, per `<plugin-root>/guides/slices.md`. Then `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` below are the ones in `<slice-folder>`, you also read its `SLICE.md`, and the `/plan completed` and `/implement paused` entries Steps 1 and 2 look for are the ones tagged with this slice's number.
+On a sliced spec it also has `Slice: <slice-folder>`, the slice you implement, and `Worktree: <path>`, its slice worktree, per `<plugin-root>/guides/slices.md`. You build in the worktree, per **The slice's worktree** in that guide. Then `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` below are the ones in `<slice-folder>`, you also read its `SLICE.md`, and the `/plan completed` and `/implement paused` entries Steps 1 and 2 look for are the ones tagged with this slice's number.
 
 ## What you write, and what you don't
 
@@ -82,7 +82,7 @@ Every claim in your result about deploying or running the change, such as a manu
 - Files modified: <count>
 - Deviations from plan: <"yes — see change entries above" or "no">
 - Known issues: <"no", or "yes — <brief note>">
-- Manual steps: <comma-separated actions the user takes before continuing — leave the line out when there are none>
+- Manual steps: <comma-separated actions the user takes before continuing, or "none">
 
 ===IMPLEMENTATION-SUMMARY.md===
 # IMPLEMENTATION SUMMARY — <feature-name>

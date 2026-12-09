@@ -11,7 +11,7 @@ Orient on a spec's current state at the start of a new session, from its `LOGS.m
 
 `RULES.md` is `../../RULES.md`. Read it before Step 1 unless its full text is already in your context.
 
-`/resume` is read-only and reads one file. Leave every artifact, everything in `refs/`, and every source file unread, including the files `IMPLEMENTATION-SUMMARY.md` lists, and write nothing, `LOGS.md` included. The workflow command that needs artifacts, refs or code loads them itself.
+`/resume` is read-only, `LOGS.md` included, and `LOGS.md` is the one file it reads. Artifacts, `refs/` and source code, the files `IMPLEMENTATION-SUMMARY.md` lists among them, belong to the workflow command that needs them, which loads them itself.
 
 ## Step 1 — Locate the spec
 
@@ -23,9 +23,7 @@ Resolve `<spec-id>`, the first argument in `$ARGUMENTS` if there is one, per `..
 
 Read the spec folder's full `LOGS.md`, per **Always read LOGS.md first** in `RULES.md`.
 
-If `LOGS.md` is empty or missing, neither `/ptah:spec` nor `/ptah:pull` produced the folder, so stop:
-
-> "Spec `<id>` has no LOGS.md at `.ptah/specs/<folder>/`. Ptah can't resume it."
+If `LOGS.md` is empty or missing, neither `/ptah:spec` nor `/ptah:pull` produced the folder, so stop: tell the user spec `<id>` has no `LOGS.md` at `.ptah/specs/<folder>/`, so Ptah can't resume it.
 
 Otherwise find two things: the **last entry** in the file, command or change, and the **last command entry** (`/<command> completed | paused | failed`) with the change entries after it. The last command entry drives `Where you are:`, even when a change entry comes after it. The step is done when you know both.
 
@@ -33,7 +31,7 @@ Otherwise find two things: the **last entry** in the file, command or change, an
 
 ## Step 3 — Print the summary
 
-Print exactly these two lines, with a blank line between them, and nothing else:
+Print exactly these two lines, with a blank line between them:
 
 ```
 Last entry: #<n> <timestamp> <type> — <what>
@@ -50,8 +48,8 @@ Where you are: <one-line synthesis>
 | `paused` command entry | `/<command> paused` | its `Blocked on:` |
 | `failed` command entry | `/<command> failed` | its `Reason:` |
 
-The synthesis is one sentence built from the last command entry: what just happened, e.g. "Code review done with 3 defects." On a sliced spec it opens with the current slice and the total, per `../../guides/slices.md`, the total being the newest `/slice completed`'s `Slices:`, e.g. "Slice 2 of 4, implemented, not yet reviewed." Once the feature is finished it says so instead, e.g. "All 4 slices finished, final review done with 1 defect." What it must also carry depends on that entry:
+The synthesis is one sentence built from the last command entry: what just happened, e.g. "Code review done with 3 defects." On a sliced spec it opens with how many slices are merged out of the total, per `../../guides/slices.md`, the total being the newest `/slice completed`'s `Slices:`, then where each started, unmerged slice stands, e.g. "1 of 4 slices merged; slice 2 approved, not merged; slice 3 implemented, not yet reviewed." Once the feature is finished it says so instead, e.g. "All 4 slices merged, final review done with 1 defect." What it must also carry depends on that entry:
 
-- `Manual steps:`: name them.
+- `Manual steps:` other than `none`: name them.
 - `paused`: name what it's blocked on, how many answers the change entries after it have logged, and the command to re-run to continue. An answer whose `What:` starts with `not-answered-yet:` doesn't count until a later entry answers the same question; name that question and what the user needs to do before re-running.
 - `failed`: give the reason and the command to re-run. For a failed `/ptah:implement`, add that code may have changed on disk.

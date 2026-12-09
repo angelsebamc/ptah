@@ -16,9 +16,9 @@ The `<status>` in a `LOGS.md` command entry heading: `## #<n> — <timestamp> �
 
 | Value | Meaning | Written when |
 |---|---|---|
-| `completed` | The command produced its artifact | The command finishes normally |
-| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`) |
-| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a malformed result |
+| `completed` | The command produced its artifact, or for `/merge`, merged the slice | The command finishes normally |
+| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`, `merge`) |
+| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem |
 
 ### Change type
 
@@ -61,7 +61,7 @@ The first field of every subagent result. Each maps to exactly one command statu
 
 | Value | Meaning | Logged as |
 |---|---|---|
-| `complete` | The work is done; artifact block(s) follow | `completed` |
+| `complete` | The work is done; its artifact blocks, if it has any, follow | `completed` |
 | `needs-input` | The subagent stopped with questions for the user | `paused` |
 | `error` | The subagent couldn't do the work at all (e.g. missing input) | `failed` |
 
@@ -74,6 +74,14 @@ The `[<tag>]` on each question a subagent returns with `needs-input`: the change
 | `decision` | The answer is a choice the subagent can't make alone |
 | `deviation` | The answer approves or rejects diverging from the spec or plan |
 | `scope-change` | The answer adds to, removes from, or moves something out of scope |
+
+### Unreadable value
+
+Written in a `LOGS.md` field in place of a value the dispatcher couldn't read from a subagent result.
+
+| Value | Meaning |
+|---|---|
+| `unreadable` | The field was missing from the result, or its value couldn't be read |
 
 ### Claim marker
 
@@ -91,11 +99,11 @@ Values used by `review` and `fix`.
 
 ### Review axis
 
-| Value | Code letter | Checks |
+| Value | Code prefix | Checks |
 |---|---|---|
-| `spec` | `P` | The code does what the spec (`SPEC.md`, or the ticket) says: acceptance criteria, behaviour, out of scope |
-| `standards` | `S` | The code follows the project's documented standards and recorded knowledge, and has no code smells |
-| `correctness` | `C` | The code works: logic, edge cases, failure paths, security, data integrity, performance, tests |
+| `spec` | `SP` | The code does what the spec (`SPEC.md`, or the ticket) says: acceptance criteria, behaviour, out of scope |
+| `standards` | `ST` | The code follows the project's documented standards and recorded knowledge, and has no code smells |
+| `correctness` | `CO` | The code works: logic, edge cases, failure paths, security, data integrity, performance, tests |
 
 ### Finding kind
 
@@ -106,7 +114,7 @@ Values used by `review` and `fix`.
 
 #### Finding codes
 
-Every finding carries a code: its axis's code letter plus a number, e.g. `P1`, `S2`, `C1`. Numbering restarts at 1 for each axis, in the order findings appear in the review. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
+Every finding carries a code: its axis's code prefix plus a number, e.g. `SP1`, `ST2`, `CO1`. Numbering restarts at 1 for each axis and runs through defects and judgements alike, in the order findings appear in the review; the kind belongs in the finding's heading. Codes are how `fix` and the user refer to findings — to steer a fix, skip one, or fix only some.
 
 ### Review verdict
 

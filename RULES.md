@@ -52,7 +52,7 @@ A change that needs planning (a design decision, a change to the plan's architec
 
 Make any other change in this session. Update `SPEC.md` or `PLAN.md` per **Artifact ownership** if the change contradicts them, log a change entry, add each file it touches to `IMPLEMENTATION-SUMMARY.md` per **Artifact ownership** citing that entry, then hand off to `/ptah:review <id>`.
 
-On a sliced spec, a change before the feature is finished is work in the current slice, including a change to an earlier or a later slice, per **Changes across slices** in [`slices`](./guides/slices.md).
+On a sliced spec, make the change where **Changes across slices** in [`slices`](./guides/slices.md) puts it: which slice, and which worktree or folder.
 
 ---
 
@@ -91,7 +91,7 @@ Two roots, never mixed.
 | `RULES.md` | This file |
 | `guides/` | `vocabulary.md`, `result-format.md`, `logs-format.md`, `config.md`, `spec-identifiers.md`, `tickets.md`, `slices.md`, `base-branch.md`, `delegated-work.md`, `project-standards.md`, `code-smells.md` |
 | `skills/<command>/` | One skill per command, invoked as `/ptah:<command>` |
-| `agents/` | Subagents, dispatched as `ptah:architect`, `ptah:implementer`, `ptah:reviewer`. See [`delegated work`](./guides/delegated-work.md) |
+| `agents/` | Subagents, dispatched as `ptah:architect`, `ptah:implementer`, `ptah:reviewer`, `ptah:merger`. See [`delegated work`](./guides/delegated-work.md) |
 
 **Project files** are the work product, relative to the project root (the session's working directory):
 
@@ -100,4 +100,5 @@ Two roots, never mixed.
 | `.ptah/ptah.yml` | Project config, created by `/ptah:init`. Every key is documented in [`config`](./guides/config.md) |
 | `.ptah/specs/<TICKET-ID>-<slug>/`, `.ptah/specs/<repo>-<code>-<slug>/` | Per-feature work product (created by `/ptah:spec` or `/ptah:pull`) |
 | `.ptah/specs/<spec>/slices/<nn>-<slug>/` | One slice of a sliced spec: `SLICE.md` (created by `/ptah:slice`), then its `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`. See [`slices`](./guides/slices.md) |
+| `../<repo>-<id>-slice-<n>/` | A slice's worktree, on its slice branch, holding code only. Created by `/ptah:plan`, removed once the slice is merged. See [`slices`](./guides/slices.md) |
 | `.ptah/reviews/<branch-folder>/` | A review of a branch with no Ptah spec: `REVIEW.md`, and `TICKET.md` when it reviews against a ticket (written by `/ptah:review`). `<branch-folder>` is the branch name with each `/` turned into `-`, then kebab-cased per `spec-identifiers.md` |
