@@ -1,10 +1,10 @@
 ---
-name: init
+name: config
 description: 'Creates the project''s Ptah config at .ptah/ptah.yml: fix defaults, whether implement runs the review, and the ticket server. Optionally keeps .ptah/ out of git for this developer only.'
 disable-model-invocation: true
 ---
 
-# /init
+# /config
 
 Configure Ptah for this project.
 
@@ -12,7 +12,7 @@ Configure Ptah for this project.
 
 ## Step 1 — Read the current config
 
-Read `.ptah/ptah.yml`. If it exists, its values are the starting point; if it's missing, start from an empty config. If it isn't valid YAML, stop: tell the user to fix `.ptah/ptah.yml` by hand, then re-run `/ptah:init`.
+Read `.ptah/ptah.yml`. If it exists, its values are the starting point; if it's missing, start from an empty config. If it isn't valid YAML, stop: tell the user to fix `.ptah/ptah.yml` by hand, then re-run `/ptah:config`.
 
 ## Step 2 — Ask
 
@@ -22,7 +22,7 @@ Ask the four questions below. With each, show the current value when one is set;
 
 2. **Review after implement.** Whether `/ptah:implement` should run `/ptah:review` once the implementation is complete. Say that each review runs three subagents, and recommend `no`.
 
-3. **Ticket server.** Whether the user pulls tickets from a tracker through an MCP server (Linear, JIRA, GitHub…), and if so which. Unless they answer `no`, match the answer case-insensitively against the names of the MCP servers available in this session (`linear` matches `claude_ai_Linear`). One match is `<server>`: tell the user which server you found. Several matches: ask which one. No match: list the available servers and ask. If there are none, or the user picks none, tell them to install or enable the server and re-run `/ptah:init`, and leave `tickets.server` unset.
+3. **Ticket server.** Whether the user pulls tickets from a tracker through an MCP server (Linear, JIRA, GitHub…), and if so which. Unless they answer `no`, match the answer case-insensitively against the names of the MCP servers available in this session (`linear` matches `claude_ai_Linear`). One match is `<server>`: tell the user which server you found. Several matches: ask which one. No match: list the available servers and ask. If there are none, or the user picks none, tell them to install or enable the server and re-run `/ptah:config`, and leave `tickets.server` unset.
 
 4. **Keep `.ptah/` out of git.** Skip it if the project isn't a git repository (`git rev-parse --git-dir` fails). `<exclude>` is the path `git rev-parse --git-path info/exclude` prints, which also works in worktrees, where `.git` is a file.
 
@@ -60,7 +60,7 @@ The step is done when the git state matches the answer, or the user knows which 
 ## Step 5 — Hand off to user
 
 ```
-/init completed
+/config completed
 Artifact: `.ptah/ptah.yml`
 implement: review <true | false>
 fix: mode <mode>

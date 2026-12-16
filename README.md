@@ -29,10 +29,9 @@ Run these inside Claude Code, in your project:
 
 | Command | What it does | Writes |
 |---------|--------------|--------|
-| `/ptah:init` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, and your ticket server (optional) | `.ptah/ptah.yml` |
+| `/ptah:config` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, and your ticket server (optional) | `.ptah/ptah.yml` |
 | `/ptah:grill [topic]` | Grills you about any plan, idea or decision, one round of questions at a time, until you share a design concept. Needs no spec. | nothing |
-| `/ptah:spec [ticket]` | Runs `/ptah:grill` on the feature, or picks up a grill you already ran, then writes the spec. Pass a ticket id or URL to start from it. Without one, you can file the spec on your ticket server, labeled `ready-to-develop`, instead of creating a spec folder. | `SPEC.md`, or a ticket |
-| `/ptah:pull <ticket>` | Creates the spec folder from a ticket that already holds a spec, such as one `/ptah:spec` filed. No grill. | `SPEC.md` |
+| `/ptah:spec [ticket]` | Runs `/ptah:grill` on the feature, or picks up a grill you already ran, then writes the spec. Pass a ticket id or URL to start from it; a ticket labeled `ready-to-develop` already holds the spec, so you're asked only about what's unclear in it. Without a ticket, you can file the spec on your ticket server, with that label, instead of creating a spec folder. | `SPEC.md`, or a ticket |
 | `/ptah:slice` | Optional, for a large spec: splits it into vertical slices you approve, each planned, built, reviewed and merged on its own | `slices/<nn>-<slug>/SLICE.md` |
 | `/ptah:plan [slice]` | Writes the technical plan, or a slice's | `PLAN.md` |
 | `/ptah:implement [slice]` | Writes the code from the plan | code + `IMPLEMENTATION-SUMMARY.md` |

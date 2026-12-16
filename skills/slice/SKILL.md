@@ -25,7 +25,7 @@ The step is done when you have the spec folder, its `SPEC.md` has content, nothi
 
 Read `SPEC.md` and see what the spec folder already holds: a flat spec's root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`, or an earlier slicing's folders and the state `LOGS.md` gives them.
 
-A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories and use cases. Make each one **vertical**: a thin path through every layer it needs (data, backend, UI), so the first slice puts the core rules in front of a real database and screen and integration starts with it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
+A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories. Make each one **vertical**: a thin path through every layer it needs (data, backend, UI), so the first slice puts the core rules in front of a real database and screen and integration starts with it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
 
 Look up in the code only the facts that shape the cut: which layers a story touches, and what already exists. How to build a slice belongs to `/ptah:plan`.
 

@@ -97,8 +97,8 @@ Two roots, never mixed.
 
 | Location | Purpose |
 |----------|---------|
-| `.ptah/ptah.yml` | Project config, created by `/ptah:init`. Every key is documented in [`config`](./guides/config.md) |
-| `.ptah/specs/<TICKET-ID>-<slug>/`, `.ptah/specs/<repo>-<code>-<slug>/` | Per-feature work product (created by `/ptah:spec` or `/ptah:pull`) |
+| `.ptah/ptah.yml` | Project config, created by `/ptah:config`. Every key is documented in [`config`](./guides/config.md) |
+| `.ptah/specs/<TICKET-ID>-<slug>/`, `.ptah/specs/<repo>-<code>-<slug>/` | Per-feature work product (created by `/ptah:spec`) |
 | `.ptah/specs/<spec>/slices/<nn>-<slug>/` | One slice of a sliced spec: `SLICE.md` (created by `/ptah:slice`), then its `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`. See [`slices`](./guides/slices.md) |
 | `../<repo>-<id>-slice-<n>/` | A slice's worktree, on its slice branch, holding code only. Created by `/ptah:plan`, removed once the slice is merged. See [`slices`](./guides/slices.md) |
 | `.ptah/reviews/<branch-folder>/` | A review of a branch with no Ptah spec: `REVIEW.md`, and `TICKET.md` when it reviews against a ticket (written by `/ptah:review`). `<branch-folder>` is the branch name with each `/` turned into `-`, then kebab-cased per `spec-identifiers.md` |

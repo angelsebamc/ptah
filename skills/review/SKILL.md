@@ -45,11 +45,7 @@ The **review target** is what the code is reviewed against, and it decides which
 
 A `<slice>` number on a `ticket` or `branch` target is a usage error: stop, saying slice numbers belong to sliced Ptah specs.
 
-On a sliced `spec`, per `../../guides/slices.md`, the review is a **slice review** of the slice picked per **Picking the slice**, run on its worktree per **The slice's worktree**, or the **final review** once the feature is finished. A slice that is already approved, per **Slice state**, keeps its review: skip Steps 3 to 7, offer the merge per **Merging a slice**, and hand off.
-
-On `spec`, if `IMPLEMENTATION-SUMMARY.md` in the work folder is empty or missing, stop: tell the user `<spec-id>` has no implementation yet and to run `/ptah:implement <id>` first.
-
-The final review skips this check, since every slice is merged. The check only confirms the implementation happened: the reviewers judge the code itself, not `IMPLEMENTATION-SUMMARY.md`.
+On a sliced `spec`, per `../../guides/slices.md`, the review is a **slice review** of the slice picked per **Picking the slice**, run on its worktree per **The slice's worktree**, or the **final review** once the feature is finished. A slice that isn't started, per **Slice state**, has nothing to review: stop and point to `/ptah:plan <id> <n>`. A slice that is already approved, per **Slice state**, keeps its review: skip Steps 3 to 7, offer the merge per **Merging a slice**, and hand off.
 
 `<review-folder>` is the work folder on `spec`, otherwise `.ptah/reviews/<branch-folder>/` per **Path conventions** in `RULES.md`.
 
@@ -63,8 +59,8 @@ Fetch `<ticket-id>` with the MCP tools of `<server>`, the `tickets.server` in `.
 
 If the ticket can't be loaded, where the id came from decides what happens. An id the user passed is a hard stop, telling the user which of these happened and what to do:
 
-- No ticket server is set: run `/ptah:init` to choose one.
-- MCP server `<server>` isn't available: install or enable it, or run `/ptah:init` to choose another.
+- No ticket server is set: run `/ptah:config` to choose one.
+- MCP server `<server>` isn't available: install or enable it, or run `/ptah:config` to choose another.
 - `<ticket-id>` wasn't found on `<server>`.
 
 An id read from the branch name was only a guess, so the target becomes `branch`. Tell the user which ticket the branch names, why it couldn't be loaded (no ticket server set, the MCP server unavailable, or the ticket not found), and that the branch is reviewed without a spec, then go on to Step 4.
@@ -93,7 +89,7 @@ You're done when `TICKET.md` holds the loaded ticket, or the target has fallen b
 
 Tell the user what's being reviewed. On `spec`, **When the identifier is omitted** in `../../guides/spec-identifiers.md` already covers it. On `ticket`, say the branch has no Ptah spec and is reviewed against `<ticket-id>`. On `branch`, unless Step 3 already said why, say the branch has no spec and is reviewed without one.
 
-Then resolve `<base>` and its `<source>` per **Resolving the base** in `../../guides/base-branch.md`, with `<base-ref>` as `--base` if Step 1 set it. On `ticket` or `branch`, when there are no changes per **The changes** in that guide, stop and tell the user `<branch>` has no changes against `<base>`.
+Then resolve `<base>` and its `<source>` per **Resolving the base** in `../../guides/base-branch.md`, with `<base-ref>` as `--base` if Step 1 set it. When there are no changes outside `.ptah/`, per **The changes** in that guide, stop and tell the user there are none against `<base>`.
 
 You're done when the user knows what's being reviewed and `<base>` and `<source>` are set.
 

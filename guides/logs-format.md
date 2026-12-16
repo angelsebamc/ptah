@@ -109,10 +109,6 @@ Each value takes its shape from **Value shapes** above.
 - Source
 - Key decisions
 
-### `/pull completed`
-- Feature
-- Source
-
 ### `/slice completed`
 - Slices
 - Done

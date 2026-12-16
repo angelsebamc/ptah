@@ -23,7 +23,7 @@ Resolve `<spec-id>`, the first argument in `$ARGUMENTS` if there is one, per `..
 
 Read the spec folder's full `LOGS.md`, per **Always read LOGS.md first** in `RULES.md`.
 
-If `LOGS.md` is empty or missing, neither `/ptah:spec` nor `/ptah:pull` produced the folder, so stop: tell the user spec `<id>` has no `LOGS.md` at `.ptah/specs/<folder>/`, so Ptah can't resume it.
+If `LOGS.md` is empty or missing, stop: tell the user spec `<id>` has no `LOGS.md` at `.ptah/specs/<folder>/`, so Ptah can't resume it.
 
 Otherwise find two things: the **last entry** in the file, command or change, and the **last command entry** (`/<command> completed | paused | failed`) with the change entries after it. The last command entry drives `Where you are:`, even when a change entry comes after it. The step is done when you know both.
 
