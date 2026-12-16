@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /spec
 
-Grill the developer until every decision the spec needs is settled, then write `SPEC.md` in a new spec folder, or file the spec as a ticket for someone to pull later. A ticket, when given, is the starting point.
+Grill the developer until every decision the spec needs is settled, then write `SPEC.md` in a new spec folder, or file the spec as a ticket for someone to pick up later. A ticket, when given, is the starting point.
 
 `RULES.md` is `../../RULES.md`. Read it before Step 1 unless its full text is already in your context.
 
@@ -77,6 +77,8 @@ The grill fills this template. The `Source:` line is for a ticket spec only.
 
 ### Running the grill
 
+When the ticket is labeled `ready-to-develop`, its description is the spec: grill only what you find unclear in it. When nothing is, tell the user the ticket is ready as it stands and go on to Step 4.
+
 Run the `ptah:grill` skill on the feature, with the spec as the design concept it settles. Its design tree reaches every section of the template plus the existing features, data and APIs the feature touches; its frontier holds criteria back until the stories are settled. On a ticket spec, what the ticket settles is decided: ask only about what it leaves open or gets wrong against the code. Decisions the user already confirmed earlier in this conversation are settled the same way. On a spec without a ticket, a grill of this feature earlier in the conversation is the starting point: write the spec from the design concept it settled, and when it left nothing the template needs open, go straight to the summary.
 
 On top of the grill's own done check, every story is proved by at least one acceptance criterion and every criterion proves a story. The summary the user confirms is a summary of the spec.
@@ -85,11 +87,11 @@ On top of the grill's own done check, every story is proved by at least one acce
 
 ## Step 4 — Choose where the spec goes
 
-**`<feature-name>`** is the ticket's title. Without a ticket, infer it from the Problem and Solution the grill settled, without asking: a short phrase naming what the feature does, e.g. `user login`.
+**`<feature-name>`** is the ticket's title. Without a ticket, infer it yourself from the Problem and Solution the grill settled: a short phrase naming what the feature does, e.g. `user login`.
 
 A ticket spec goes to a spec folder, and so does a spec without a ticket when `<server>`, the `tickets.server` in `.ptah/ptah.yml`, is unset or isn't an MCP server available in this session: go on to Step 5. Otherwise ask the developer whether to file the spec on the ticket server or create a spec folder; on a folder, go on to Step 5.
 
-To file it, ask where the ticket goes as an open question: the developer may name a parent issue, a project, or anything else `<server>` files issues under. Read a parent they name and file the ticket as its child, taking from the parent whatever it settles, such as its project, instead of asking for it. When what they name can't hold the ticket, such as an issue `<server>` won't nest a child under or a project that contradicts the parent's, say why and ask again. Then ask for anything else `<server>` still needs to create an issue, offering the ones it has. Create the issue with `<server>`'s MCP tools: titled `<feature-name>`, with the confirmed spec as its description, in the Step 3 template without the `# SPEC` heading and `Source:` line, and labeled `ready-to-develop`, creating that label on `<server>` if it doesn't exist. The issue is filed when it exists with that title, description and label, in the place the developer named. If it can't be created, stop and show the error: "Couldn't create the ticket on `<server>`: <error>."
+To file it, ask where the ticket goes as an open question: the developer may name a parent issue, a project, or anything else `<server>` files issues under. Read a parent they name and file the ticket as its child, taking from the parent whatever it settles, such as its project, instead of asking for it. When what they name can't hold the ticket, such as an issue `<server>` won't nest a child under or a project that contradicts the parent's, say why and ask again. Then ask for anything else `<server>` still needs to create an issue, offering the ones it has. Create the issue with `<server>`'s MCP tools: titled `<feature-name>`, with the confirmed spec as its description, in the Step 3 template without the `# SPEC` heading and `Source:` line, and labeled `ready-to-develop`, creating that label on `<server>` if it doesn't exist. The issue is filed when it exists with that title, description and label, in the place the developer named. If it can't be created, stop and tell the user the ticket couldn't be created on `<server>`, with the error.
 
 Hand off per `../../guides/result-format.md`, with the new ticket's id as `<id>`, its URL as the artifact, and `Feature: <feature-name>` and where it was filed among the key facts. There's no `LOGS.md` entry, and the command ends here.
 
@@ -119,8 +121,8 @@ Create `.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and an empty `refs/
 
 ## Step 6 — Write, log, and hand off
 
-Write the spec the user confirmed to `.ptah/specs/<folder>/SPEC.md`, in the template from Step 3.
+Write the spec to `.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where the grill settled something.
 
-Append a `/spec completed` entry to `.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`.
+Append a `/spec completed` entry to `.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`, with `Key decisions: none` when nothing was grilled.
 
 Hand off per `../../guides/result-format.md`, naming the spec by its display id `<id>` per **Displaying an identifier** in `../../guides/spec-identifiers.md`. Without a ticket, include the inferred name among the key facts, e.g. `Feature: user login`.
