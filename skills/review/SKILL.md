@@ -42,12 +42,6 @@ The **review target** is what the code is reviewed against, and it decides which
 - If the branch names a ticket, per **A ticket id from the branch** in that guide, the target is `ticket`, with `<ticket-id>` from the branch.
 - Otherwise the target is `branch`.
 
-On `spec`, if `.ptah/specs/<feature-name>/IMPLEMENTATION-SUMMARY.md` is empty or missing, stop:
-
-> "No implementation found for `<spec-id>`. Run `/ptah:implement <id>` first."
-
-This only checks that the implementation happened. The reviewers never see `IMPLEMENTATION-SUMMARY.md`.
-
 `<review-folder>` is `.ptah/specs/<feature-name>/` on `spec`, otherwise `.ptah/reviews/<branch-folder>/` per **Path conventions** in `RULES.md`.
 
 ---
@@ -86,7 +80,7 @@ Copy only the criteria the ticket states. With none, the section is `None.`. Nev
 
 Tell the user what's being reviewed. On `spec`, **When the identifier is omitted** in `../../guides/spec-identifiers.md` already covers it. On `ticket`: "No Ptah spec for branch `<branch>`. Reviewing it against ticket `<ticket-id>`." On `branch`, unless Step 3 already said why: "No spec for branch `<branch>`. Reviewing the branch without a spec."
 
-Then resolve `<base>` and its `<source>` per **Resolving the base** in `../../guides/base-branch.md`, with `<base-ref>` as `--base` if Step 1 set it. On `ticket` or `branch`, stop if there are no changes per **The changes** in that guide: "No changes on `<branch>` against `<base>`."
+Then resolve `<base>` and its `<source>` per **Resolving the base** in `../../guides/base-branch.md`, with `<base-ref>` as `--base` if Step 1 set it. Stop if there are no changes outside `.ptah/`, per **The changes** in that guide: "No changes on `<branch>` against `<base>`."
 
 ---
 
