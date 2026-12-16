@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /spec
 
-Grill the developer until every decision the spec needs is settled, then write `SPEC.md` in a new spec folder, or file the spec as a ticket for someone to pull later. A ticket, when given, is the starting point.
+Grill the developer until every decision the spec needs is settled, then write `SPEC.md` in a new spec folder, or file the spec as a ticket for someone to pick up later. A ticket, when given, is the starting point.
 
 `RULES.md` is `../../RULES.md`. Read it before Step 1 unless its full text is already in your context.
 
@@ -77,6 +77,8 @@ The grill fills this template. The `Source:` line is for a ticket spec only.
 
 ### Running the grill
 
+When the ticket is labeled `ready-to-develop`, its description is the spec: grill only what you find unclear in it. When nothing is, tell the user the ticket is ready as it stands and go on to Step 4.
+
 Run the `ptah:grill` skill on the feature, with the spec as the design concept it settles. Its design tree reaches every section of the template plus the existing features, data and APIs the feature touches; its frontier holds criteria back until the stories are settled. On a ticket spec, what the ticket settles is decided: ask only about what it leaves open or gets wrong against the code. Decisions the user already confirmed earlier in this conversation are settled the same way. On a spec without a ticket, a grill of this feature earlier in the conversation is the starting point: write the spec from the design concept it settled, and when it left nothing the template needs open, go straight to the summary.
 
 On top of the grill's own done check, every story is proved by at least one acceptance criterion and every criterion proves a story. The summary the user confirms is a summary of the spec.
@@ -119,8 +121,8 @@ Create `.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and an empty `refs/
 
 ## Step 6 — Write, log, and hand off
 
-Write the spec the user confirmed to `.ptah/specs/<folder>/SPEC.md`, in the template from Step 3.
+Write the spec to `.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where the grill settled something.
 
-Append a `/spec completed` entry to `.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`.
+Append a `/spec completed` entry to `.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`, with `Key decisions: none` when nothing was grilled.
 
 Hand off per `../../guides/result-format.md`, naming the spec by its display id `<id>` per **Displaying an identifier** in `../../guides/spec-identifiers.md`. Without a ticket, include the inferred name among the key facts, e.g. `Feature: user login`.

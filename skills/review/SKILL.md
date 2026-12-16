@@ -58,8 +58,8 @@ Fetch `<ticket-id>` with the MCP tools of `<server>`, the `tickets.server` in `.
 
 If the ticket can't be loaded, where the id came from decides what happens. An id the user passed is a hard stop, with the message that fits:
 
-- "No ticket server is set for this project. Run `/ptah:init` to choose one."
-- "MCP server `<server>` isn't available. Install or enable it, or run `/ptah:init` to choose another."
+- "No ticket server is set for this project. Run `/ptah:config` to choose one."
+- "MCP server `<server>` isn't available. Install or enable it, or run `/ptah:config` to choose another."
 - "Ticket `<ticket-id>` wasn't found on `<server>`."
 
 An id read from the branch name was only a guess, so the target becomes `branch`. Say why and go on to Step 4: "Branch `<branch>` names ticket `<ticket-id>`, but <no ticket server is set | MCP server `<server>` isn't available | it wasn't found on `<server>`>. Reviewing the branch without a spec."
