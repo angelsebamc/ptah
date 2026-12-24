@@ -29,15 +29,14 @@ Run these inside Claude Code, in your project:
 
 | Command | What it does | Writes |
 |---------|--------------|--------|
-| `/ptah:init` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, and your ticket server (optional) | `.ptah/ptah.yml` |
+| `/ptah:config` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, your ticket server (optional), and whether each spec gets its own git worktree | `.ptah/ptah.yml` |
 | `/ptah:grill [topic]` | Grills you about any plan, idea or decision, one round of questions at a time, until you share a design concept. Needs no spec. | nothing |
-| `/ptah:spec [ticket]` | Runs `/ptah:grill` on the feature, or picks up a grill you already ran, then writes the spec. Pass a ticket id or URL to start from it. Without one, you can file the spec on your ticket server, labeled `ready-to-develop`, instead of creating a spec folder. | `SPEC.md`, or a ticket |
-| `/ptah:pull <ticket>` | Creates the spec folder from a ticket that already holds a spec, such as one `/ptah:spec` filed. No grill. | `SPEC.md` |
-| `/ptah:slice` | Optional, for a large spec: splits it into vertical slices you approve, each planned, built and reviewed on its own, in order | `slices/<nn>-<slug>/SLICE.md` |
-| `/ptah:plan` | Writes the technical plan, or the current slice's | `PLAN.md` |
-| `/ptah:implement` | Writes the code from the plan | code + `IMPLEMENTATION-SUMMARY.md` |
-| `/ptah:review [--base <ref>]` | Reviews the code on three axes in parallel, each in a fresh context: spec, standards, correctness. Findings are defects or judgements; the review is `approved` when there are no defects. Works without a Ptah spec too: against a ticket, or on standards and correctness alone. | `REVIEW.md` |
-| `/ptah:fix` | Fixes every review finding, or only the codes you name, then run `/ptah:review` again (optional after an `approved` review, which only leaves judgements to fix) | Fix Summary in `REVIEW.md` |
+| `/ptah:spec [ticket]` | Runs `/ptah:grill` on the feature, or picks up a grill you already ran, then writes the spec. Pass a ticket id or URL to start from it: what the ticket links to is read too, and what the feature needs from it is saved in the spec's `refs/`. A ticket labeled `ready-to-develop` already holds the spec, so you're asked only about what's unclear in it. Without a ticket, you can file the spec on your ticket server, with that label, instead of creating a spec folder. | `SPEC.md`, or a ticket |
+| `/ptah:slice` | Optional, for a large spec: splits it into vertical slices you approve, each planned, built, reviewed and merged on its own | `slices/<nn>-<slug>/SLICE.md` |
+| `/ptah:plan [slice]` | Writes the technical plan, or a slice's | `PLAN.md` |
+| `/ptah:implement [slice]` | Writes the code from the plan | code + `IMPLEMENTATION-SUMMARY.md` |
+| `/ptah:review [slice] [--base <ref>]` | Reviews the code on three axes in parallel, each in a fresh context: spec, standards, correctness. Findings are defects or judgements; the review is `approved` when there are no defects. Works without a Ptah spec too: against a ticket, or on standards and correctness alone. | `REVIEW.md` |
+| `/ptah:fix [slice]` | Fixes every review finding, or only the codes you name, then run `/ptah:review` again (optional after an `approved` review, which only leaves judgements to fix) | Fix Summary in `REVIEW.md` |
 | `/ptah:resume` | Shows where a spec stands | nothing |
 
 When a review comes back `approved`, the work is ready for a PR.
@@ -46,15 +45,19 @@ When a review comes back `approved`, the work is ready for a PR.
 
 You can leave out the spec id: Ptah takes it from your git branch, or asks you to pick one. If you're not on the spec's branch, Ptah offers to switch to it, or to create it when it doesn't exist yet.
 
+To work on several specs in parallel, turn on worktrees in `/ptah:config`. `/ptah:spec` then creates a branch and a git worktree for each new spec, in a folder beside your project, copies the ignored files you listed and runs your setup command. Open that folder with your agent to carry on. Run a command for a spec that lives in another worktree, and Ptah tells you which folder to open.
+
 Everything that happens is logged in the spec's `LOGS.md`. Starting a new session? Run `/ptah:resume`.
 
 ## Slices
 
 On a large feature, building everything in one run means nothing meets a real database or browser until all of it exists, and every review covers the whole diff. Run `/ptah:slice` after `/ptah:spec` to split the spec into vertical slices: each one a behavior that works end to end through every layer it needs, small enough for one `/ptah:implement` run. You approve the list before any slice is written. Small specs skip this and keep one plan.
 
-Then work one slice at a time, in order: `/ptah:plan`, `/ptah:implement`, `/ptah:review`, `/ptah:fix`, all on the current slice with no slice number to pass. Once the slice's review is `approved`, check the result and commit it yourself; Ptah never commits. The next `/ptah:plan` moves on to the next slice and needs a clean working tree. Each slice's plan builds on what the earlier slices actually built, and each slice review covers only that slice's changes, against its own criteria.
+Each slice names the earlier slices it's **blocked by**, the ones it really builds on, and is ready once they're merged, so slices that don't depend on each other can be worked at the same time. `/ptah:plan` starts the lowest-numbered ready slice, or the one you name (`/ptah:plan 3`), in its own git worktree and branch beside your project folder. `/ptah:implement`, `/ptah:review` and `/ptah:fix` take the same optional slice number, and ask which one when several slices are waiting on them. You keep working from your project folder, on the spec's branch: Ptah reaches the worktrees by path. Each slice's plan builds on what its blockers actually built, and each slice review covers only that slice's changes, against its own criteria.
 
-When every slice is finished, `/ptah:review` reviews the whole feature against the spec. Re-running `/ptah:slice` can rework the list at any point: slices, plans and summaries are disposable, and the spec, the log and the code are what persist.
+When a slice's review is `approved`, Ptah offers to merge it. On yes, it commits the slice, merges the spec's branch into it (resolving conflicts there, or asking you when it can't), merges it into the spec's branch, and removes the worktree.
+
+When every slice is merged, `/ptah:review` reviews the whole feature against the spec, conflict resolutions included. Re-running `/ptah:slice` can rework the list whenever no slice is in progress: slices, plans and summaries are disposable, and the spec, the log and the code are what persist.
 
 ## Principles
 

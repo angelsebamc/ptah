@@ -4,7 +4,7 @@ The **base** is the branch the current branch was cut from: `main` in one repo, 
 
 ## Resolving the base
 
-If `--base <ref>` was given, use it. It must resolve to a commit; if it doesn't, stop: "`<ref>` isn't a branch, tag, or commit." Source: `from --base`.
+If `--base <ref>` was given, use it. It must resolve to a commit; if it doesn't, stop and tell the user `<ref>` isn't a branch, tag, or commit. Source: `from --base`.
 
 Otherwise, on a review of one slice of a Ptah spec, the base is the slice's `Base commit:`, per **Base commit** in [`slices.md`](./slices.md). Source: `slice <n>'s base commit`.
 
@@ -14,8 +14,8 @@ Otherwise, take the nearest branch: of the local and `origin/` branches, the one
 
 If two candidates tie, or none qualify, ask the user which branch `<branch>` was cut from, offering the tied candidates if any, and check the reply as you would `--base`. Source: `from you`.
 
-Show the base and its source: "Compared against `<base>` (<source>)."
+Tell the user the base and its source.
 
 ## The changes
 
-The changes run from the merge-base of `HEAD` and the base to the working tree: committed and uncommitted edits together, plus untracked files that aren't ignored. Read each changed file's diff against the merge-base, and an untracked file whole.
+The changes run from the merge-base of `HEAD` and the base to the working tree: committed and uncommitted edits together, plus untracked files that aren't ignored. Read each changed file's diff against the merge-base, and an untracked file whole. On a slice review, `HEAD` and the working tree are the slice worktree's, per **The slice's worktree** in [`slices.md`](./slices.md).
