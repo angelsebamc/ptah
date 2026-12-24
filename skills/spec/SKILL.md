@@ -35,9 +35,9 @@ Check the config per **Required keys** in `../../guides/config.md`.
 
 Without a ticket, get `<repo>` now, per `../../guides/spec-identifiers.md`, so a missing git repository stops the command before the grill instead of after it.
 
-With a ticket, fetch it per **Fetching a ticket** in `../../guides/tickets.md`.
+With a ticket, fetch it per **Fetching a ticket** in `../../guides/tickets.md`, then read what it links to or attaches that bears on the feature. When you can't open something relevant, ask the user whether to supply it or go on without it.
 
-Tell the user which ticket you loaded (id and title) and list what it settles: what the feature is, why it matters, and any acceptance criteria or flows it states. Say you'll treat those as decided and ask only about what it leaves open.
+Tell the user which ticket you loaded (id and title) and list what it and its links settle: what the feature is, why it matters, and any acceptance criteria or flows they state. Say you'll treat those as decided and ask only about what they leave open.
 
 ---
 
@@ -69,15 +69,17 @@ The grill fills this template. The `Source:` line is for a ticket spec only.
 - <A testable condition> (US1)
 
 ## References
-<The files in refs/ and what each shows, or "none">
+<The files in refs/, what each shows and its source link; any relevant link that wasn't read; or "none">
 
 ## Out of scope
 <What the feature deliberately leaves out>
 ```
 
+The agents that run later can't open the ticket's links, and the reviewers leave `refs/` unread: a requirement found in a link becomes an acceptance criterion, and supporting detail goes in `refs/`.
+
 ### Running the grill
 
-When the ticket is labeled `ready-to-develop`, its description is the spec: grill only what you find unclear in it. When nothing is, tell the user the ticket is ready as it stands and go on to Step 4.
+When the ticket is labeled `ready-to-develop`, its description is the spec: grill only what you find unclear in it, and confirm any criteria its links add. When there's neither, tell the user the ticket is ready as it stands and go on to Step 4.
 
 Run the `ptah:grill` skill on the feature, with the spec as the design concept it settles. Its design tree reaches every section of the template plus the existing features, data and APIs the feature touches; its frontier holds criteria back until the stories are settled. On a ticket spec, what the ticket settles is decided: ask only about what it leaves open or gets wrong against the code. Decisions the user already confirmed earlier in this conversation are settled the same way. On a spec without a ticket, a grill of this feature earlier in the conversation is the starting point: write the spec from the design concept it settled, and when it left nothing the template needs open, go straight to the summary.
 
@@ -117,13 +119,13 @@ If a folder in `.ptah/specs/`, here or in another worktree, already starts with 
 
 `<spec-root>` is where the spec is written. When `commands.spec.worktree` in `.ptah/ptah.yml` is `true`, get it per **Creating the spec's worktree** in `../../guides/worktrees.md`, with `<folder>` as `<feature-name>` in the branch name. Otherwise it's the project root.
 
-Create `<spec-root>/.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and an empty `refs/`.
+Create `<spec-root>/.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and `refs/`, with the supporting detail from the ticket's links.
 
 ---
 
 ## Step 6 — Write, log, and hand off
 
-Write the spec to `<spec-root>/.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where the grill settled something.
+Write the spec to `<spec-root>/.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where its links or the grill settled something.
 
 Append a `/spec completed` entry to `<spec-root>/.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`, with `Key decisions: none` when nothing was grilled.
 
