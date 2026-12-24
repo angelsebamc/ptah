@@ -85,11 +85,11 @@ Two roots, never mixed.
 | Location | Purpose |
 |----------|---------|
 | `RULES.md` | This file |
-| `guides/` | `vocabulary.md`, `result-format.md`, `logs-format.md`, `config.md`, `spec-identifiers.md`, `tickets.md`, `base-branch.md`, `delegated-work.md`, `project-standards.md`, `code-smells.md` |
+| `guides/` | `vocabulary.md`, `result-format.md`, `logs-format.md`, `config.md`, `spec-identifiers.md`, `tickets.md`, `base-branch.md`, `worktrees.md`, `delegated-work.md`, `project-standards.md`, `code-smells.md` |
 | `skills/<command>/` | One skill per command, invoked as `/ptah:<command>` |
 | `agents/` | Subagents, dispatched as `ptah:architect`, `ptah:implementer`, `ptah:reviewer`. See [`delegated work`](./guides/delegated-work.md) |
 
-**Project files** are the work product, relative to the project root (the session's working directory):
+**Project files** are the work product, relative to the project root (the session's working directory). The one exception is `/ptah:spec`, which can write a new spec under another worktree's root, per [`worktrees`](./guides/worktrees.md):
 
 | Location | Purpose |
 |----------|---------|

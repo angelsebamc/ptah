@@ -29,7 +29,7 @@ Run these inside Claude Code, in your project:
 
 | Command | What it does | Writes |
 |---------|--------------|--------|
-| `/ptah:config` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, and your ticket server (optional) | `.ptah/ptah.yml` |
+| `/ptah:config` | One-time setup: fix defaults, whether `/ptah:implement` runs the review, your ticket server (optional), and whether each spec gets its own git worktree | `.ptah/ptah.yml` |
 | `/ptah:grill [topic]` | Grills you about any plan, idea or decision, one round of questions at a time, until you share a design concept. Needs no spec. | nothing |
 | `/ptah:spec [ticket]` | Runs `/ptah:grill` on the feature, or picks up a grill you already ran, then writes the spec. Pass a ticket id or URL to start from it; a ticket labeled `ready-to-develop` already holds the spec, so you're asked only about what's unclear in it. Without a ticket, you can file the spec on your ticket server, with that label, instead of creating a spec folder. | `SPEC.md`, or a ticket |
 | `/ptah:plan` | Writes the technical plan | `PLAN.md` |
@@ -43,6 +43,8 @@ When a review comes back `approved`, the work is ready for a PR.
 `/ptah:review` compares your branch with the branch it was cut from (`main`, `develop`, a `release/*` branch), not the repo default. Pass `--base <ref>` to pick another. On a branch with no Ptah spec, it writes to `.ptah/reviews/`.
 
 You can leave out the spec id: Ptah takes it from your git branch, or asks you to pick one. If you're not on the spec's branch, Ptah offers to switch to it, or to create it when it doesn't exist yet.
+
+To work on several specs in parallel, turn on worktrees in `/ptah:config`. `/ptah:spec` then creates a branch and a git worktree for each new spec, in a folder beside your project, copies the ignored files you listed and runs your setup command. Open that folder with your agent to carry on. Run a command for a spec that lives in another worktree, and Ptah tells you which folder to open.
 
 Everything that happens is logged in the spec's `LOGS.md`. Starting a new session? Run `/ptah:resume`.
 

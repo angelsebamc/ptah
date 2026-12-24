@@ -34,7 +34,7 @@ The **review target** is what the code is reviewed against, and it decides which
 
 `<branch>` is the current branch.
 
-**With a `<spec-id>`**, look for the spec per **Resolving an identifier** in `../../guides/spec-identifiers.md`. A match makes the target `spec`, and that guide goes on to offer the spec's branch. No match doesn't stop yet: if `<spec-id>` is shaped like a ticket id, per **Ticket ids** in that guide, the target is `ticket`, with `<ticket-id>` = `<spec-id>` uppercased, from the argument. Otherwise stop: "No spec found for `<spec-id>`."
+**With a `<spec-id>`**, look for the spec per **Resolving an identifier** in `../../guides/spec-identifiers.md`. A match makes the target `spec`, and that guide goes on to offer the spec's branch. A match in another worktree stops there, per that guide. No match in any worktree doesn't stop yet: if `<spec-id>` is shaped like a ticket id, per **Ticket ids** in that guide, the target is `ticket`, with `<ticket-id>` = `<spec-id>` uppercased, from the argument. Otherwise stop: "No spec found for `<spec-id>`."
 
 **Without one**, try the branch and this session's last hand-off per **When the identifier is omitted** in that guide, but never ask the user to pick a spec: a review can run without one. If either names a spec, resolve it per **Resolving an identifier** and the target is `spec`. If neither does:
 
