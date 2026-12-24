@@ -1,6 +1,6 @@
 ---
 name: spec
-description: 'Starts a new Ptah feature spec, optionally from a ticket: grills the developer in rounds of questions, then writes SPEC.md in a new spec folder or files the spec as a ticket on the ticket server.'
+description: 'Starts a new Ptah feature spec, optionally from a ticket: grills the developer in rounds of questions, then writes SPEC.md in a new spec folder, in its own git worktree when the config says so, or files the spec as a ticket on the ticket server.'
 argument-hint: '[<ticket-id> | <ticket-url>]'
 disable-model-invocation: true
 ---
@@ -113,16 +113,20 @@ or in PowerShell:
 -join (1..4 | ForEach-Object { 'abcdefghijklmnopqrstuvwxyz0123456789'.ToCharArray() | Get-Random })
 ```
 
-If a folder in `.ptah/specs/` already starts with `<repo>-<code>-`, run it again.
+If a folder in `.ptah/specs/`, here or in another worktree, already starts with `<repo>-<code>-`, run it again.
 
-Create `.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and an empty `refs/`.
+`<spec-root>` is where the spec is written. When `commands.spec.worktree` in `.ptah/ptah.yml` is `true`, get it per **Creating the spec's worktree** in `../../guides/worktrees.md`, with `<folder>` as `<feature-name>` in the branch name. Otherwise it's the project root.
+
+Create `<spec-root>/.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and an empty `refs/`.
 
 ---
 
 ## Step 6 — Write, log, and hand off
 
-Write the spec to `.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where the grill settled something.
+Write the spec to `<spec-root>/.ptah/specs/<folder>/SPEC.md`: the one the user confirmed, in the template from Step 3. For a ticket labeled `ready-to-develop`, write the template's heading and `Source:` line, then the ticket's description word for word, changed only where the grill settled something.
 
-Append a `/spec completed` entry to `.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`, with `Key decisions: none` when nothing was grilled.
+Append a `/spec completed` entry to `<spec-root>/.ptah/specs/<folder>/LOGS.md` per `../../guides/logs-format.md`, with `Key decisions: none` when nothing was grilled.
 
 Hand off per `../../guides/result-format.md`, naming the spec by its display id `<id>` per **Displaying an identifier** in `../../guides/spec-identifiers.md`. Without a ticket, include the inferred name among the key facts, e.g. `Feature: user login`.
+
+When `<spec-root>` isn't the current checkout, the artifact is `SPEC.md`'s absolute path, the key facts name the branch and the worktree's folder, and `Next:` tells the user to open that folder with their agent and run `/ptah:plan <id>` there. If the setup command failed or a path wasn't copied, `Next:` says to fix that first.
