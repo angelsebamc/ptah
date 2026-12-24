@@ -35,7 +35,7 @@ Check the config per **Required keys** in `../../guides/config.md`.
 
 Without a ticket, get `<repo>` now, per `../../guides/spec-identifiers.md`, so a missing git repository stops the command before the grill instead of after it.
 
-With a ticket, fetch it per **Fetching a ticket** in `../../guides/tickets.md`, then read what it links to or attaches that bears on the feature. When you can't open something relevant, ask the user to supply it or go on without it.
+With a ticket, fetch it per **Fetching a ticket** in `../../guides/tickets.md`, then read what it links to or attaches that bears on the feature. When you can't open something relevant, ask the user whether to supply it or go on without it.
 
 Tell the user which ticket you loaded (id and title) and list what it and its links settle: what the feature is, why it matters, and any acceptance criteria or flows they state. Say you'll treat those as decided and ask only about what they leave open.
 
@@ -119,7 +119,7 @@ If a folder in `.ptah/specs/`, here or in another worktree, already starts with 
 
 `<spec-root>` is where the spec is written. When `commands.spec.worktree` in `.ptah/ptah.yml` is `true`, get it per **Creating the spec's worktree** in `../../guides/worktrees.md`, with `<folder>` as `<feature-name>` in the branch name. Otherwise it's the project root.
 
-Create `<spec-root>/.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and `refs/`, with the excerpts the feature needs from the ticket's links.
+Create `<spec-root>/.ptah/specs/<folder>/` holding `LOGS.md`, `SPEC.md`, and `refs/`, with the supporting detail from the ticket's links.
 
 ---
 
