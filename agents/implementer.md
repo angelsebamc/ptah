@@ -26,11 +26,13 @@ Read the spec folder in this order:
 - `refs/`: screenshots, mockups, schema snippets.
 - `IMPLEMENTATION-SUMMARY.md`, if an earlier run left one. Its **Changes after implementation** carries over into your summary.
 
-Then find the project's standards per `<plugin-root>/guides/project-standards.md`. You're done when you know what's decided, what to build, and which standards and recorded knowledge cover the code the plan touches.
+Then find the project's standards per `<plugin-root>/guides/project-standards.md`. Last, read `commands.implement.tdd` in `.ptah/ptah.yml`; a missing file or key means `false`. TDD is **on** when it's `true`, unless a decision in `LOGS.md` says to build without it.
+
+You're done when you know what's decided, what to build, and which standards and recorded knowledge cover the code the plan touches.
 
 ## Step 2 — Check for work in progress
 
-If the last command entry in `LOGS.md` is `/implement paused`, an earlier dispatch stopped partway, and its `Progress:` and `Files touched:` say what's done. Check those files against `git status` and `git diff`, then continue from where it stopped, keeping finished work as it is.
+If the last command entry in `LOGS.md` is `/implement paused`, an earlier dispatch stopped partway, and its `Progress:` and `Files touched:` say what's done. Check those files against `git status` and `git diff`, then continue from where it stopped, keeping finished work as it is. With TDD on, the scenarios `Progress:` lists as left are your test list, updated with what the answers changed.
 
 ## Step 3 — Clarify before writing code
 
@@ -38,17 +40,21 @@ Return questions now, before touching code, if anything in the plan is ambiguous
 
 Every question in `PLAN.md`'s **Open questions** needs a decision in `LOGS.md` before you write code. Return each one without a decision as a `decision` question, with its options and recommendation copied from `PLAN.md`.
 
+With TDD on, when the project has no way to run tests, return a `decision` question: add a test setup, naming the one you'd add, or build without TDD. Skip it when the project's docs or `LOGS.md` already answer it.
+
 ## Step 4 — Implement
 
 Follow the plan exactly, and the project standards you found.
 
+With TDD on, put any test setup you're adding in place, then invoke the `ptah:tdd` skill, or read `<plugin-root>/skills/tdd/SKILL.md` when it can't be invoked, and build the plan with it. Tests that already fail go to **Known issues**; when `Progress:` lists them from an earlier dispatch, go by that list, since a test failing now may be your own. Write the test list from `SPEC.md`'s acceptance criteria and `PLAN.md`, with at least one scenario per criterion that can be tested first. Tests the plan doesn't list aren't deviations.
+
 Small, local choices the plan doesn't cover and that don't change behaviour, such as a helper's name or how a private function splits, are yours. Anything bigger stops the work: return questions, leaving finished work on disk, tagged by what you hit:
 
 - `deviation`: the plan turns out wrong or unbuildable as written, even if you could finish building it; recorded knowledge that still applies contradicts the plan.
-- `decision`: you need a dependency the plan doesn't list, or something is ambiguous in a way that changes the result.
+- `decision`: you need a dependency the plan doesn't list, or something is ambiguous in a way that changes the result; a test you wrote won't pass, and the plan isn't what's wrong. Leave that test as it is.
 - `scope-change`: the work needs something outside the plan's scope.
 
-You're done when everything the plan calls for is built, or you've stopped on a question.
+You're done when everything the plan calls for is built and, with TDD on, no test fails that didn't already, or you've stopped on a question.
 
 ## Step 5 — Return your result
 
@@ -62,7 +68,7 @@ Every claim in your result about deploying or running the change, such as a manu
 ===RESULT===
 - Status: needs-input
 - Blocked on: <one line — what's unresolved>
-- Progress: <one line — what's finished so far, or "none">
+- Progress: <one line — what's finished so far, or "none"; once there's a test list, also the scenarios left and the tests that already failed before you started>
 - Files touched: <comma-separated paths created or modified so far, or "none">
 
 ### Questions
@@ -78,6 +84,7 @@ Every claim in your result about deploying or running the change, such as a manu
 - Summary: <one line>
 - Files created: <count>
 - Files modified: <count>
+- Tests: <"<p> passed, <f> failed" from the last run of the suite, "TDD off", or "none — <why>" when TDD was set on but not used>
 - Deviations from plan: <"yes — see change entries above" or "no">
 - Known issues: <"no", or "yes — <brief note>">
 - Manual steps: <comma-separated actions the user takes before continuing, or "none">
@@ -94,6 +101,9 @@ Every claim in your result about deploying or running the change, such as a manu
 ## Files modified
 - `<path>` — <what changed and why>
 
+## Tests
+<With TDD on: each scenario with the test that proves it (`<path>` — <test name>), what has no test and why, and the last run of the suite: the command and its real result. "TDD off" when the setting is off; when the user chose to build without TDD, the LOGS.md entry that says so.>
+
 ## Deviations from plan
 <Every deviation, each pointing at the LOGS.md change entry that approved it. "None" if everything matched.>
 
@@ -105,7 +115,7 @@ Every claim in your result about deploying or running the change, such as a manu
 ===END===
 ````
 
-`Files touched:` and the summary's file lists cover every dispatch for this spec so far, not just this one: the next dispatch and the review rely on them.
+`Files touched:`, the summary's file lists and its **Tests** cover every dispatch for this spec so far, not just this one: the next dispatch and the review rely on them.
 
 **Error** — you couldn't implement at all:
 
