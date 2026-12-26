@@ -31,7 +31,7 @@ Stop on any of these, with its message:
 
 ## Step 2 — Resolve the spec, mode and scope
 
-Check the config per **Required keys** in `../../guides/config.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`. The mode is the flag if Step 1 found one, otherwise `commands.fix.mode`.
+Check the config per **Required keys** in `../../guides/config.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`. The mode is the flag if Step 1 found one, otherwise `commands.fix.mode`. TDD is **on** when `commands.fix.tdd` is `true`.
 
 Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in `.ptah/specs/<feature-name>/`. If `REVIEW.md` is empty or missing, stop: "No review found for `<spec-id>`. Run `/ptah:review <id>` first." If a code from the arguments isn't a finding in `REVIEW.md`, stop: "`<code>` isn't a finding in `REVIEW.md` for `<id>`. Findings: `<codes>`."
 
@@ -56,6 +56,13 @@ Each of these is a **Stop and ask** from `RULES.md`, in every mode including `au
 - A fix needs a design change.
 - A fix adds a dependency `PLAN.md` doesn't list.
 - A project standard conflicts with a finding's `Fix:` line.
+- With TDD on, a new test won't pass. Leave the test as it is.
+
+### With TDD on
+
+When the project has no way to run tests, fix directly and skip the rest of this section. Otherwise run its test suite before the first fix. Tests that already fail go to **New issues found during fix**, and you leave them alone.
+
+Apply a finding whose fix changes behavior with the `ptah:tdd` skill, as a scenario on its test list. Any other finding gets no new test.
 
 ### Directives by code
 
@@ -78,7 +85,7 @@ A directive for a code that isn't in scope, or one that's ambiguous about what t
 
 **`interactive`**: work through the findings in scope one at a time. For each, state its code, title and `file:line`, describe the intended change in a line or two with its number of `Also at:` instances and any trade, and ask whether to apply it, skip it, or take a different approach. Wait for the reply; any directive by code applies, including ones for findings later in the list. Apply, and note the result briefly.
 
-The step is done when every finding in scope is fixed or skipped.
+The step is done when every finding in scope is fixed or skipped and, with TDD on, no test fails that didn't already.
 
 ---
 
@@ -109,6 +116,9 @@ Append a Fix Summary to `REVIEW.md`, in this format:
 - [ ] SP2 — <title> — deferred: not named this run
 <"None" if no codes were given.>
 
+### Tests
+<With TDD on: each new test with the finding it proves (CO1 — `<path>` — <test name>), each fixed finding with no new test and why, and the last run of the suite: the command and its real result; or that the project has no way to run tests. "TDD off" when the setting is off.>
+
 ### New issues found during fix
 <Any new issues discovered while fixing. "None" if clean.>
 ```
@@ -123,4 +133,4 @@ Append `/fix completed` to `.ptah/specs/<feature-name>/LOGS.md` per `../../guide
 
 ## Step 5 — Hand off
 
-Hand off per `../../guides/result-format.md`, with `.ptah/specs/<feature-name>/REVIEW.md` (fix summary appended) as the artifact. The key facts are the mode, the fixed, skipped and deferred codes (`none` where empty), and whether new issues were found, with a note if so.
+Hand off per `../../guides/result-format.md`, with `.ptah/specs/<feature-name>/REVIEW.md` (fix summary appended) as the artifact. The key facts are the mode, the fixed, skipped and deferred codes (`none` where empty), the `Tests:` value from the `LOGS.md` entry, and whether new issues were found, with a note if so.

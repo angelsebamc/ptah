@@ -49,7 +49,7 @@ Every other problem is **recoverable**: the dispatcher reads past it and goes on
 | Subagent | `complete` fields | `needs-input` fields | Artifact block |
 |---|---|---|---|
 | `architect` | Approach, Key decisions, Open questions, Concerns, Manual steps | Blocked on, Progress, Files touched | `===PLAN.md===` |
-| `implementer` | Summary, Files created, Files modified, Deviations from plan, Known issues, Manual steps | Blocked on, Progress, Files touched | `===IMPLEMENTATION-SUMMARY.md===` |
+| `implementer` | Summary, Files created, Files modified, Tests, Deviations from plan, Known issues, Manual steps | Blocked on, Progress, Files touched | `===IMPLEMENTATION-SUMMARY.md===` |
 | `reviewer` | Axis, Defects, Judgements | — | `===FINDINGS===`, plus `===CRITERIA===` on the `spec` axis |
 
 `error` always carries exactly one field: `Reason: <one line>`.

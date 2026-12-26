@@ -49,6 +49,7 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 | `Spec`, `Standards`, `Correctness` | `<d> defects, <j> judgements`, counts of that axis's findings |
 | `Deviations from plan` | `no`, or `yes — see change entries above` |
 | `Known issues`, `New issues found` | `no`, or `yes — <note>` |
+| `Tests` | `<p> passed, <f> failed` from the last run of the project's test suite, `TDD off`, or `none — <why>` when TDD was set on but not used |
 | `Files touched` | comma-separated paths, or `none` |
 | `Source` | a ticket id, or `none` |
 | `Mode` | a fix mode from `vocabulary.md` |
@@ -67,7 +68,7 @@ These two have the same fields whichever command wrote them.
 
 ### `/<command> paused`
 - Blocked on (one line — what needs the user's input)
-- Progress (one line — what's finished so far, or `none`)
+- Progress (one line — what's finished so far, or `none`; for `/implement` with a test list, also the scenarios left and the tests that already failed)
 - Files touched
 
 Written by `/plan` and `/implement` when their subagent returns `needs-input`. The user's answers follow as `decision` / `deviation` / `scope-change` change entries, and a re-run picks up from there. An answer the user can't give yet starts its `What:` with the `not-answered-yet:` marker.
@@ -99,6 +100,7 @@ Each value takes its shape from **Value shapes** above.
 - Summary
 - Files created (count)
 - Files modified (count)
+- Tests
 - Deviations from plan
 - Known issues
 - Manual steps
@@ -116,6 +118,7 @@ Each value takes its shape from **Value shapes** above.
 - Judgements fixed (count)
 - Skipped by user (includes findings marked already fixed)
 - Deferred (findings left out by the codes given)
+- Tests
 - New issues found
 
 ---
@@ -171,6 +174,7 @@ All fields are required, in the order shown, except `Corrects:`, which every `co
 - Summary: account creation form with excluded-from-net-worth toggle
 - Files created: 3
 - Files modified: 4
+- Tests: 42 passed, 0 failed
 - Deviations from plan: yes — see change entries above
 - Known issues: no
 - Manual steps: none
