@@ -40,6 +40,6 @@ Worktree: <slice-worktree>
 
 Handle the result per **Handling the result** in `../../guides/delegated-work.md`, with these additions:
 
-- **`complete`**: the artifact goes to `IMPLEMENTATION-SUMMARY.md` in the work folder. Then read `commands.implement.review` per `../../guides/config.md`, where a missing `.ptah/ptah.yml` means `false`. When it's `true`, invoke the `ptah:review` skill for `<id>`, plus the slice number on a slice, once the `LOGS.md` entry is written, and hand off once, after the review: this command's hand-off, then the review's.
+- **`complete`**: read `commands.implement.review` per `../../guides/config.md`, where a missing `.ptah/ptah.yml` means `false`. When it's `true`, invoke the `ptah:review` skill for `<id>`, plus the slice number on a slice, once the `LOGS.md` entry is written, and hand off once, after the review: this command's hand-off, then the review's.
 - **`needs-input`**: when an answered question is one of `PLAN.md`'s **Open questions**, remove it per **Artifact ownership** in `RULES.md`.
 - **`failed`**: the hand-off adds that code may have changed on disk.

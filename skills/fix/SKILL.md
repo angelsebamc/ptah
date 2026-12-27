@@ -36,9 +36,9 @@ The step is done when every argument is accounted for as the spec identifier, th
 
 Check the config per **Required keys** in `../../guides/config.md`, then resolve `<spec-id>` per `../../guides/spec-identifiers.md`. The mode is the flag if Step 1 found one, otherwise `commands.fix.mode`. TDD is **on** when `commands.fix.tdd` is `true`.
 
-The **review folder** is the work folder, per **Slice state** in `../../guides/slices.md`; on a sliced spec, pick the slice per **Picking the slice** there. A slice's fixes are made in its worktree, per **The slice's worktree** in that guide.
+On a sliced spec, pick the slice per **Picking the slice** in `../../guides/slices.md`. Its fixes are made in its worktree, per **The slice's worktree** in that guide.
 
-Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in the review folder. For the final review, read every slice's `PLAN.md` instead. If `REVIEW.md` is empty or missing, stop: tell the user `<spec-id>` has no review yet and to run `/ptah:review <id>` first. If a code from the arguments isn't a finding in `REVIEW.md`, stop, naming the code and listing the findings `REVIEW.md` does hold for `<id>`.
+Read `REVIEW.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` in the work folder, per **Slice state** in that guide. For the final review, read every slice's `PLAN.md` instead. If `REVIEW.md` is empty or missing, stop: tell the user `<spec-id>` has no review yet and to run `/ptah:review <id>` first. If a code from the arguments isn't a finding in `REVIEW.md`, stop, naming the code and listing the findings `REVIEW.md` does hold for `<id>`.
 
 The **scope** is every finding in `REVIEW.md`, defects and judgements alike, or only the named codes when the arguments name any. A finding with `Same as: <code>` travels with the finding it names: either one in scope brings in the other. Every finding outside the scope is **deferred**. In every count this command shows or logs, leave out a `Same as:` finding when the finding it names is of the same kind, so each problem counts once.
 
@@ -132,10 +132,10 @@ Cite a standard on the line of each fix it shaped. Every finding in `REVIEW.md` 
 
 Update `SPEC.md`, `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` per **Artifact ownership** in `RULES.md`.
 
-Append `/fix completed` to `.ptah/specs/<feature-name>/LOGS.md` per `../../guides/logs-format.md`, with the `Slice:` of the review it fixed, if any. When that slice is still approved, per **Slice state** in `../../guides/slices.md`, offer the merge per **Merging a slice** there.
+Append `/fix completed` to `.ptah/specs/<feature-name>/LOGS.md` per `../../guides/logs-format.md`. When the review was of a slice that is still approved, per **Slice state** in `../../guides/slices.md`, offer the merge per **Merging a slice** there.
 
 ---
 
 ## Step 5 — Hand off
 
-Hand off per `../../guides/result-format.md`, with the review folder's `REVIEW.md` (fix summary appended) as the artifact. The key facts are the mode, the fixed, skipped and deferred codes (`none` where empty), the `Tests:` value from the `LOGS.md` entry, and whether new issues were found, with a note if so.
+Hand off per `../../guides/result-format.md`, with the work folder's `REVIEW.md` (fix summary appended) as the artifact. The key facts are the mode, the fixed, skipped and deferred codes (`none` where empty), the `Tests:` value from the `LOGS.md` entry, and whether new issues were found, with a note if so.

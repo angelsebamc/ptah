@@ -27,9 +27,9 @@ The step is done when `<spec-id>` resolves to a spec folder whose `SPEC.md` has 
 
 On a sliced spec, pick the slice per **Picking the slice** in `../../guides/slices.md`. A slice named by number must be ready, per **Slice state** there, unless it's already started, since planning a started slice again is fine; otherwise stop, naming its blockers that aren't merged yet.
 
-Set up the slice's worktree per **The slice's worktree** in that guide, its spec-branch check included: reuse the one an earlier run created, or create it with the command there, stopping with the error if that fails. When the slice has no `/plan completed` yet, take `<base-commit>` now, per **Base commit** in that guide.
+Set up the slice's worktree per **The slice's worktree** in that guide, its spec-branch check included: reuse the one an earlier run created, or create and prepare a new one, stopping with the error if it can't be created. When the slice has no `/plan completed` yet, take `<base-commit>` now, per **Base commit** in that guide.
 
-The step is done when the slice is picked, its worktree exists, and on its first plan `<base-commit>` is taken.
+The step is done when the slice is picked, its worktree exists, a new one is prepared, and on its first plan `<base-commit>` is taken.
 
 ---
 
@@ -50,7 +50,7 @@ The step is done when the architect returns its result.
 
 ## Step 4 — Handle the result
 
-Handle the result per **Handling the result** in `../../guides/delegated-work.md`. On `complete`, the artifact goes to `PLAN.md` in the work folder, and on a slice's first `/plan completed` the entry adds `Branch: <slice-branch>` and `Base commit: <base-commit>`.
+Handle the result per **Handling the result** in `../../guides/delegated-work.md`, adding the fields **Base commit** in `../../guides/slices.md` asks for.
 
 When `Open questions` isn't `none`, ask PLAN.md's **Open questions** in order once `/plan completed` is logged, and update `PLAN.md` to match each answer per **Artifact ownership** in `RULES.md`. A question the user defers stays in **Open questions** as written. When `Concerns` isn't `none`, the hand-off adds a `Concerns` list with PLAN.md's **Concerns** copied verbatim.
 

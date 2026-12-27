@@ -38,7 +38,7 @@ Once every conflict is resolved, commit the merge. You're done when `git merge-b
 
 ## Step 4 — Merge into the spec branch
 
-In your working directory, fast-forward the spec branch to the slice branch with `git merge --ff-only <slice-branch>`. When it refuses because the spec branch moved since Step 3, another slice was merged meanwhile: go back to Step 3. When uncommitted changes in the repo folder block it, return a `decision` question naming those files, with committing, stashing and discarding them as the options; the user picks one and re-runs the merge.
+In your working directory, fast-forward the spec branch to the slice branch with `git merge --ff-only <slice-branch>`. When it refuses because the spec branch moved since Step 3, another slice was merged meanwhile: go back to Step 3. When uncommitted changes in the repo folder block it, return a `decision` question naming those files. Its options are committing, stashing or discarding them, which the user does before answering.
 
 You're done when `git rev-parse <spec-branch>` and `git rev-parse <slice-branch>` print the same commit.
 

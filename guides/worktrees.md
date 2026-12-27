@@ -1,8 +1,8 @@
 # Worktrees
 
-How Ptah keeps one spec per git worktree: finding a spec that lives in another one, and creating a spec's worktree.
+How Ptah keeps one spec per git worktree: finding a spec that lives in another one, creating a spec's worktree, and preparing any new worktree, a slice's included.
 
-`git worktree list --porcelain` lists every worktree of the repository, with its folder on the `worktree <path>` line and its branch on `branch refs/heads/<branch>`. The first one is the **main checkout**. Skip any marked `bare` or `prunable`, and every slice worktree: its branch is another local branch's name plus `-slice-<n>`, and it holds only code, per **The slice's worktree** in [`slices`](./slices.md), so a spec folder in it is a stale copy. `git rev-parse --show-toplevel` prints the current one.
+`git worktree list --porcelain` lists every worktree of the repository, with its folder on the `worktree <path>` line and its branch on `branch refs/heads/<branch>`. The first one is the **main checkout**. Skip any marked `bare` or `prunable`, and every slice worktree: its branch is another local branch's name plus `-slice-<n>`, and a spec folder in it is a stale copy, per **The slice's worktree** in [`slices`](./slices.md). `git rev-parse --show-toplevel` prints the current one.
 
 Ptah works on a spec only from the worktree that holds it. The user opens that folder with their agent; a command never changes folder to carry on there.
 
@@ -26,6 +26,10 @@ git worktree add --no-track -b <name> <folder> origin/<base-branch>
 
 The new folder is `<spec-root>`. If the user skips the branch, `<spec-root>` is the current checkout. If the worktree can't be created, or the base can't be fetched and the user turns down the last fetched one, show the error and ask whether to try again or write the spec in the current checkout, so the confirmed spec isn't lost.
 
-**Prepare.** Git brings only tracked files, so a new worktree needs the rest before anyone can work in it. Copy `.ptah/ptah.yml` from the current checkout, and each path in `worktrees.copy` from the main checkout to the same relative path, leaving alone whatever the worktree already has. A path that is missing from the main checkout or leads outside the repository is skipped and reported to the user. Then run `worktrees.setup`, if set, from the worktree's root. A setup that fails doesn't stop the command, since the spec doesn't depend on it: show its error and keep the worktree.
+**Prepare.** Copy `.ptah/ptah.yml` from the current checkout, unless the worktree already has it, then prepare the worktree per **Preparing a worktree** below.
 
-The worktree is ready when `ptah.yml` is there, every path in `worktrees.copy` is there or reported, and the setup command has succeeded or its error has been shown.
+## Preparing a worktree
+
+Git brings only tracked files, so a new worktree, a spec's or a slice's, needs the rest before anyone can work in it. Copy each path in `worktrees.copy` from the main checkout to the same relative path, leaving alone whatever the worktree already has. A path that is missing from the main checkout or leads outside the repository is skipped and reported to the user. Then run `worktrees.setup`, if set, from the worktree's root. A setup that fails doesn't stop the command, since neither a spec nor a plan depends on it: show its error with the worktree's folder, and keep the worktree.
+
+The worktree is ready when every path in `worktrees.copy` is there or reported, and the setup command has succeeded or its error has been shown.

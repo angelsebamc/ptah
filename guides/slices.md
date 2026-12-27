@@ -20,7 +20,7 @@ A spec is **sliced** when its folder holds a `slices/` folder. Otherwise it's **
     └── 02-company-overrides/
 ```
 
-Each slice folder is `slices/<nn>-<slug>/`: `<nn>` is the slice's number in two digits, which sets its order, and `<slug>` is its title in kebab-case per [`spec-identifiers.md`](./spec-identifiers.md). Slice `<n>` is the folder numbered `<n>`. The `slices/` folder is the list of slices; no other file lists them.
+Each slice folder is `slices/<nn>-<slug>/`: `<nn>` is the slice's number in two digits, which sets its order, and `<slug>` is its title in kebab-case per [`spec-identifiers.md`](./spec-identifiers.md). The `slices/` folder is the list of slices; no other file lists them.
 
 ## SLICE.md
 
@@ -62,12 +62,12 @@ With a number, the command works on that slice. Without one, it picks from what 
 
 | Command | Picks, without a number |
 |---|---|
-| `/plan` | The lowest-numbered slice that is ready and not started |
+| `/plan` | Started slices whose newest command entry is `/plan paused` or `failed`; with none, the lowest-numbered slice that is ready and not started |
 | `/implement` | Started slices whose newest command entry is `/plan completed`, or `/implement paused` or `failed` |
 | `/review` | Unmerged slices that are approved; whose newest command entry is `/implement completed`, `/fix completed`, `/review failed`, or `/merge paused` or `failed`; or that have a change entry that changed code after their newest `/review completed` |
 | `/fix` | Unmerged slices whose newest command entry is a `/review completed` with any defect or judgement |
 
-When one slice qualifies, work on it and tell the user which slice that is. When several do, list them with where each stands and ask which. When none does, stop, saying where each started, unmerged slice stands and which slices are ready. If every slice is merged, `/plan` and `/implement` stop pointing to `/ptah:review <id>` for the final review.
+When one slice qualifies, work on it and tell the user which slice that is. When several do, list them with where each stands and ask which. When none does, stop, saying where each started, unmerged slice stands and which slices are ready. If every slice is merged, `/plan` and `/implement` stop, telling the user to run `/ptah:review <id>` for the final review.
 
 ## The slice's worktree
 
@@ -81,14 +81,16 @@ Each slice is built in its own git worktree, on its own branch, cut from the spe
 `/plan` creates both when it starts a slice:
 
 ```
-git worktree add -b <spec-branch>-slice-<n> ../<repo>-<id>-slice-<n> <spec-branch>
+git worktree add -b <slice-branch> <slice-worktree> <spec-branch>
 ```
+
+Then it prepares the new worktree per **Preparing a worktree** in [`worktrees.md`](./worktrees.md).
 
 A slice worktree holds code only. The spec folder, `LOGS.md` and every Ptah artifact live in the repo folder, never in the copy of `.ptah/` a worktree may hold. So work given a `Worktree:` line reads and writes code and runs its shell commands (builds, tests, `git status`, diffs) in that worktree, and resolves every `.ptah/` path against the repo folder.
 
 ## Base commit
 
-The first `/plan completed` of a slice records `Branch:`, its slice branch, and `Base commit:`, the output of `git rev-parse <slice-branch>`. The slice branch gets no commit until the slice is merged, so that is the spec branch's tip when the worktree was made. A slice review covers the changes in the slice worktree since that commit, per **The changes** in [`base-branch.md`](./base-branch.md).
+The first `/plan completed` of a slice records `Branch:`, its slice branch, and `Base commit:`, the output of `git rev-parse <slice-branch>`. The slice branch gets no commit until the slice is merged, so that is the spec branch's tip when the worktree was made.
 
 ## Merging a slice
 

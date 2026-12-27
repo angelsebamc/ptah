@@ -28,7 +28,7 @@ Ask the six questions below. With each, show the current value when one is set; 
 
 5. **Worktree per spec.** Skip it if the project isn't a git repository (`git rev-parse --git-dir` fails). Whether `/ptah:spec` should create a branch and a git worktree, in a folder beside the main checkout, for each new spec, so several can be worked on in parallel. Say that the user then opens that folder with their agent to go on, and recommend `no`.
 
-   On `yes`, ask for the two things that make a new worktree ready to work in, where `none` leaves either one unset. For the setup command, recommend the one that installs the project's dependencies, judging by its lockfiles and docs. For the ignored files to copy, recommend those the project needs to run, such as local settings and env files, from what `git ls-files --others --ignored --exclude-standard --directory` lists; leave out dependencies and build output, which the setup command recreates, and `.ptah/ptah.yml`, which is always copied.
+   Whatever the answer, ask for the two things that make a new worktree ready to work in, since `/ptah:plan` also creates one for each slice of a sliced spec. `none` leaves either one unset. For the setup command, recommend the one that installs the project's dependencies, judging by its lockfiles and docs. For the ignored files to copy, recommend those the project needs to run, such as local settings and env files, from what `git ls-files --others --ignored --exclude-standard --directory` lists; leave out dependencies and build output, which the setup command recreates, and `.ptah/`, which Ptah handles itself.
 
 6. **Keep `.ptah/` out of git.** Skip it if the project isn't a git repository. `<exclude>` is the path `git rev-parse --git-path info/exclude` prints, which also works in worktrees, where `.git` is a file.
 
@@ -60,7 +60,7 @@ worktrees:
     - <path>
 ```
 
-Set only these keys, and leave every other key as it was. Omit `tickets` when there's no ticket server, and `commands.spec` when question 5 was skipped. Under `worktrees`, omit a key answered `none`, and change neither unless question 5 was answered `yes`.
+Set only these keys, and leave every other key as it was. Omit `tickets` when there's no ticket server, and `commands.spec` when question 5 was skipped. Under `worktrees`, omit a key answered `none`, and leave both as they were when question 5 was skipped.
 
 ## Step 4 — Apply the git choice
 
@@ -86,4 +86,4 @@ worktree copy: <paths> | none
 git: .ptah/ excluded locally | ignored by <source> | tracked
 ```
 
-The `git:` line shows the state after Step 4, and is left out when question 6 was skipped. The `spec:` line is left out when question 5 was skipped, and the two `worktree` lines unless `spec:` shows `true`.
+The `git:` line shows the state after Step 4, and is left out when question 6 was skipped. The `spec:` line and the two `worktree` lines are left out when question 5 was skipped.
