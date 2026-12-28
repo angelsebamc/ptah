@@ -40,7 +40,7 @@ The subagent's final message:
 
 The dispatcher reads the result from `===RESULT===` to the first `===END===` and ignores anything before or after it. Each way that content breaks the rules above is either fatal or recoverable.
 
-A problem is **fatal** only when the dispatcher can't act on the result: no `===END===`, which means the result was cut off; no `Status:`, or one outside its vocabulary; no artifact block on a `complete` whose subagent has one in **Per-command fields** below; or no question on `needs-input`. A dispatching skill may name more. A result still fatal after its re-send, per **Handling the result** in [`delegated-work.md`](./delegated-work.md), is logged as `failed` with `Reason: malformed result — <what was wrong>`.
+A problem is **fatal** only when the dispatcher can't act on the result: no `===END===`, which means the result was cut off; no `Status:`, or one outside its vocabulary; no artifact block on `complete`; or no question on `needs-input`. A dispatching skill may name more. A result still fatal after its re-send, per **Handling the result** in [`delegated-work.md`](./delegated-work.md), is logged as `failed` with `Reason: malformed result — <what was wrong>`.
 
 Every other problem is **recoverable**: the dispatcher reads past it and goes on. It drops an extra field or section, logs fields in their defined order, and writes a fixed value that differs only in case or quoting as `vocabulary.md` spells it. A field that's missing, or whose value can't be read, such as one outside its vocabulary or spanning lines, is logged as `unreadable`. A question without a valid **question tag** still reaches the user, and its answer is logged as a `decision`. These corrections only change how the result is read: the dispatcher never invents a value, and artifact blocks are still written verbatim.
 
@@ -51,7 +51,6 @@ Every other problem is **recoverable**: the dispatcher reads past it and goes on
 | `architect` | Approach, Key decisions, Open questions, Concerns, Manual steps | Blocked on, Progress, Files touched | `===PLAN.md===` |
 | `implementer` | Summary, Files created, Files modified, Tests, Deviations from plan, Known issues, Manual steps | Blocked on, Progress, Files touched | `===IMPLEMENTATION-SUMMARY.md===` |
 | `reviewer` | Axis, Defects, Judgements | — | `===FINDINGS===`, plus `===CRITERIA===` on the `spec` axis |
-| `merger` | Branch, Commit | Blocked on, Progress, Files touched | none |
 
 `error` always carries exactly one field: `Reason: <one line>`.
 

@@ -16,9 +16,9 @@ The `<status>` in a `LOGS.md` command entry heading: `## #<n> â€” <timestamp> â€
 
 | Value | Meaning | Written when |
 |---|---|---|
-| `completed` | The command produced its artifact, or for `/merge`, merged the slice | The command finishes normally |
-| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`, `merge`) |
-| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem |
+| `completed` | The command produced its artifact, or for `/merge`, finished the merge | The command finishes normally |
+| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`), or `/merge` has a question nobody can answer now |
+| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem, or `/merge` couldn't merge |
 
 ### Change type
 
@@ -43,7 +43,7 @@ The `Trigger:` field of a `LOGS.md` change entry.
 
 ### Answer marker
 
-The prefix of a change entry's `What:` when it records a subagent question the user can't answer yet.
+The prefix of a change entry's `What:` when it records a question the user can't answer yet.
 
 | Value | Meaning |
 |---|---|
@@ -61,7 +61,7 @@ The first field of every subagent result. Each maps to exactly one command statu
 
 | Value | Meaning | Logged as |
 |---|---|---|
-| `complete` | The work is done; its artifact blocks, if it has any, follow | `completed` |
+| `complete` | The work is done; artifact block(s) follow | `completed` |
 | `needs-input` | The subagent stopped with questions for the user | `paused` |
 | `error` | The subagent couldn't do the work at all (e.g. missing input) | `failed` |
 

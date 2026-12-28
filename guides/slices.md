@@ -56,7 +56,7 @@ The **work folder** is where a command reads and writes `PLAN.md`, `IMPLEMENTATI
 
 ## Picking the slice
 
-`/ptah:plan`, `/ptah:implement`, `/ptah:review` and `/ptah:fix` take an optional **slice number**: a positional of one or two digits, such as `/ptah:plan 3` or `/ptah:review k3f9 3`. Spec codes have four characters and ticket ids have letters, so neither is ever taken for one. A slice number on a flat spec, or one that names no slice, is an error: stop, saying so. A merged slice takes no more work: stop, saying it's merged. Once the feature is finished, `/review` and `/fix` work on the final review and take no slice number.
+`/ptah:plan`, `/ptah:implement`, `/ptah:review`, `/ptah:fix` and `/ptah:merge` take an optional **slice number**: a positional of one or two digits, such as `/ptah:plan 3` or `/ptah:review k3f9 3`. Spec codes have four characters and ticket ids have letters, so neither is ever taken for one. A slice number on a flat spec, or one that names no slice, is an error: stop, saying so. A merged slice takes no more work: stop, saying it's merged. Once the feature is finished, `/review` and `/fix` work on the final review, `/merge` brings the base into the spec branch, and none of them takes a slice number.
 
 With a number, the command works on that slice. Without one, it picks from what each slice's entries say it's waiting on:
 
@@ -64,8 +64,9 @@ With a number, the command works on that slice. Without one, it picks from what 
 |---|---|
 | `/plan` | Started slices whose newest command entry is `/plan paused` or `failed`; with none, the lowest-numbered slice that is ready and not started |
 | `/implement` | Started slices whose newest command entry is `/plan completed`, or `/implement paused` or `failed` |
-| `/review` | Unmerged slices that are approved; whose newest command entry is `/implement completed`, `/fix completed`, `/review failed`, or `/merge paused` or `failed`; or that have a change entry that changed code after their newest `/review completed` |
+| `/review` | Unmerged slices that are approved; whose newest command entry is `/implement completed`, `/fix completed`, or `/review failed`; or that have a change entry that changed code after their newest `/review completed` |
 | `/fix` | Unmerged slices whose newest command entry is a `/review completed` with any defect or judgement |
+| `/merge` | Unmerged slices that are approved |
 
 When one slice qualifies, work on it and tell the user which slice that is. When several do, list them with where each stands and ask which. When none does, stop, saying where each started, unmerged slice stands and which slices are ready. If every slice is merged, `/plan` and `/implement` stop, telling the user to run `/ptah:review <id>` for the final review.
 
@@ -94,21 +95,7 @@ The first `/plan completed` of a slice records `Branch:`, its slice branch, and 
 
 ## Merging a slice
 
-An approved slice is merged into the spec branch only when the user says yes. Ask whether to merge slice `<n>` now, saying what the merge does: commit the slice on its branch, merge the spec branch into it, then merge it into the spec branch, and remove its worktree. On no, stop there, saying that `/ptah:fix` can fix any judgements first and that `/ptah:review <id> <n>` brings the offer back.
-
-On yes, dispatch the `ptah:merger` subagent per [`delegated-work.md`](./delegated-work.md). Its prompt is only these lines:
-
-```
-Merge slice <n> of the Ptah spec at .ptah/specs/<feature-name>/
-Plugin root: <plugin-root>
-Slice: .ptah/specs/<feature-name>/slices/<nn>-<slug>/
-Worktree: <slice-worktree>
-Spec branch: <spec-branch>
-```
-
-Handle its result per **Handling the result** in that guide, logging `/merge` entries with `Slice: <n>`. On `complete`, remove the slice worktree (`git worktree remove <slice-worktree>`) and delete its branch (`git branch -d <slice-branch>`). If either fails, show the error and say what's left to clean up: the slice is merged all the same.
-
-The merge gets its own hand-off, after the offering command's, with `/merge <id> <n> <status>` as its first line, the merged commit among its key facts, and the slices the merge made ready.
+A command that offers the merge asks whether to merge slice `<n>` now, saying what the merge does: commit the slice on its branch, merge the spec branch into it, bring the result into the spec branch, and remove the slice's worktree. On yes, invoke the `ptah:merge` skill with `<id> <n>`; its hand-off comes after the offering command's. On no, stop there, saying that `/ptah:fix` can fix any judgements first and that `/ptah:merge <id> <n>` merges the slice whenever they're ready.
 
 ## Shared design
 

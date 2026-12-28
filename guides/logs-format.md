@@ -25,7 +25,7 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 5. **Order** — newest entries appended to the bottom (chronological), not the top
 6. **Append-only** — past entries are never edited, reordered, or deleted, even when a later step makes one look wrong. To revert or restore something an earlier entry recorded, append a `correction` change entry
 7. **No prose** — entries are bullets only, no paragraphs
-8. **Slice** — on a sliced spec, per [`slices.md`](./slices.md), an entry that belongs to a slice has `Slice: <n>` as its first field. The entries that belong to no slice leave it out: `/spec`, `/slice`, the final review, its fixes, and changes made once the feature is finished
+8. **Slice** — on a sliced spec, per [`slices.md`](./slices.md), an entry that belongs to a slice has `Slice: <n>` as its first field. The entries that belong to no slice leave it out: `/spec`, `/slice`, the final review, its fixes, a merge of the base, and changes made once the feature is finished
 
 ---
 
@@ -39,7 +39,8 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 | `Spec`, `Standards`, `Correctness` | `<d> defects, <j> judgements`, counts of that axis's findings |
 | `Deviations from plan` | `no`, or `yes — see change entries above` |
 | `Known issues`, `New issues found` | `no`, or `yes — <note>` |
-| `Tests` | `<p> passed, <f> failed` from the last run of the project's test suite, `TDD off`, or `none — <why>` when TDD was set on but not used |
+| `Tests` | `<p> passed, <f> failed` from the last run of the project's test suite, `TDD off`, or `none — <why>` when TDD was set on but not used, or a merge had no tests to run |
+| `Clashes` | `none`, or `<n> — see change entries above`, counting the clashes a merge settled by more than keeping both sides as they were |
 | `Files touched` | comma-separated paths, or `none` |
 | `Source` | a ticket id, or `none` |
 | `Mode` | a fix mode from `vocabulary.md` |
@@ -50,7 +51,7 @@ Every command appends an entry to `LOGS.md` when it completes, pauses, or fails,
 | `Slice` | a slice number, digits only |
 | `Slices` | a count |
 | `Done` | comma-separated slice numbers, or `none` |
-| `Branch` | a branch name, as `git branch --show-current` prints it |
+| `Branch` | a branch name, as `git branch --show-current` prints it, or `origin/<branch>` for a remote copy |
 | `Base commit`, `Commit` | a full commit id, as `git rev-parse` prints it |
 
 A field copied from a subagent result reads `unreadable` instead when the dispatcher couldn't read it. A `completed` or `paused` entry written from a subagent result ends with `Result corrections:` when the dispatcher corrected that result, and leaves it out otherwise.
@@ -92,12 +93,12 @@ These two have the same fields whichever command wrote them.
 - Progress (one line — what's finished so far, or `none`; for `/implement` with a test list, also the scenarios left and the tests that already failed)
 - Files touched
 
-Written when a subagent returns `needs-input`. The user's answers follow as `decision` / `deviation` / `scope-change` change entries, and a re-run picks up from there. An answer the user can't give yet starts its `What:` with the `not-answered-yet:` marker.
+The user's answers follow as `decision` / `deviation` / `scope-change` change entries, and a re-run picks up from there. An answer the user can't give yet starts its `What:` with the `not-answered-yet:` marker.
 
 ### `/<command> failed`
 - Reason (one line)
 
-Written when a subagent returns `error` or a result with a fatal problem. No artifact is written for a failed run. For `/review`, the Reason names each axis that failed.
+No artifact is written for a failed run. For `/review`, the Reason names each axis that failed.
 
 ---
 
@@ -148,8 +149,10 @@ Each value takes its shape from **Value shapes** above.
 - New issues found
 
 ### `/merge completed`
-- Branch (the slice branch that was merged)
+- Branch (what was merged into the spec branch: the slice branch, or the base)
 - Commit (the spec branch's tip after the merge)
+- Clashes
+- Tests
 
 ---
 
