@@ -20,7 +20,7 @@ A spec is **sliced** when its folder holds a `slices/` folder. Otherwise it's **
     └── 02-company-overrides/
 ```
 
-Each slice folder is `slices/<nn>-<slug>/`: `<nn>` is the slice's number in two digits, which sets its order, and `<slug>` is its title in kebab-case per [`spec-identifiers.md`](./spec-identifiers.md). The `slices/` folder is the list of slices; no other file lists them.
+Each slice folder is `slices/<nn>-<slug>/`: `<nn>` is the slice's number in two digits, which sets its order, and `<slug>` is its short title in kebab-case per [`spec-identifiers.md`](./spec-identifiers.md). The `slices/` folder is the list of slices; no other file lists them.
 
 ## SLICE.md
 
@@ -39,7 +39,7 @@ Covers: <the user stories it covers, e.g. US1, US3 (create only)>
 
 **Blocked by** names the lower-numbered slices that genuinely gate this one, because it builds on their code or their design. Coming later in the list is no reason on its own: two slices that each need only slice 1 are both blocked by 1 and nothing else. The slices a slice **builds on** are its blockers, their blockers, and so on.
 
-A slice is **self-contained**: an agent plans and builds it from `SPEC.md`, its own `SLICE.md` and what the slices it builds on built, never from another slice's `SLICE.md`. **What to build** is a paragraph in the domain's words, not a list of layers or files: what a user or developer can do or check once the slice is done, and what it relies on from the slices it builds on.
+A slice is **self-contained**: an agent plans and builds it from `SPEC.md`, its own `SLICE.md` and what the slices it builds on built, never from another slice's `SLICE.md`. **What to build** is detailed and in the domain's words, as long as the slice needs, not a list of layers or files: what a user or developer can do or check once the slice is done, and what it relies on from the slices it builds on.
 
 ## Slice state
 

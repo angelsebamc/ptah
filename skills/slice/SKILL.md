@@ -7,46 +7,38 @@ disable-model-invocation: true
 
 # /slice
 
-Split a spec into vertical slices, get the user's approval on the list, and write one `SLICE.md` per slice. The slice folders, the `SLICE.md` format and slice state are defined in `../../guides/slices.md`. Read it before Step 1.
-
-`RULES.md` is `../../RULES.md`. Read it before Step 1 unless its full text is already in your context.
-
-## Step 1 — Resolve the spec
+`RULES.md` is `../../RULES.md`. Read it before you start unless its full text is already in your context. Read `../../guides/slices.md` too: it defines the slice folders, the `SLICE.md` format and slice state.
 
 Resolve `<spec-id>` per `../../guides/spec-identifiers.md`. If `.ptah/specs/<feature-name>/SPEC.md` is empty or missing, stop and tell the user no spec was found for `<spec-id>`.
 
-Slicing starts from a commit, because the approval may discard plans and summaries that describe uncommitted code. If `git status --porcelain` shows anything outside `.ptah/`, stop, telling the user to commit or discard that work first and then run `/ptah:slice <id>` again.
+Two things have to be settled before a spec can be sliced. Its code must be committed, because slicing may discard the plans and summaries that describe it: if `git status --porcelain` shows anything outside `.ptah/`, stop, telling the user to commit or discard that work first and then run `/ptah:slice <id>` again. And no slice may be in progress, because re-slicing renumbers the slices and would strand that slice's branch and worktree: if any slice is started but not merged, per **Slice state** in the slices guide, stop, naming those slices and telling the user to merge them first. Go on once the spec has content and neither stop applies.
 
-Re-slicing renumbers the slices, which would strand the branch and worktree of a slice in progress. If any slice is started but not merged, per **Slice state** in the slices guide, stop, naming those slices and telling the user to merge them first.
+## Cutting the spec
 
-The step is done when you have the spec folder, its `SPEC.md` has content, nothing outside `.ptah/` is uncommitted, and no slice is started but not merged.
+A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories. Make each one **vertical**, a thin path through every layer it needs (data, backend, UI), so the first slice already puts the core rules in front of a real database and screen, and integration starts with it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
 
-## Step 2 — Draft the slices
+Read `SPEC.md`, and see what the spec folder already holds: a flat spec's root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`, or an earlier slicing's folders and the state `LOGS.md` gives them. In the code, look up only the facts that shape the cut: which layers a story touches, and what already exists. How to build a slice belongs to `/ptah:plan`.
 
-Read `SPEC.md` and see what the spec folder already holds: a flat spec's root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`, or an earlier slicing's folders and the state `LOGS.md` gives them.
+Write each slice **self-contained**, per the slices guide, so that it reads like a spec of its own. Its **What to build** is detailed and names the user stories it covers. Its **Criteria** are testable conditions, each one a spec acceptance criterion or the part of one that this slice proves. Its **Blocked by**, per the slices guide, leaves independent slices free to be worked at the same time. Order the slices so each comes after every slice it builds on; among the slices free to go next, the riskiest rules come first.
 
-A slice is a product cut: a behaviour that works end to end and can be checked, taken from the spec's user stories. Make each one **vertical**: a thin path through every layer it needs (data, backend, UI), so the first slice puts the core rules in front of a real database and screen and integration starts with it. The one exception is a preparatory refactor slice that makes later slices easy. Each slice fits in one `/ptah:implement` run, one fresh context.
+The cut is done when every user story and acceptance criterion in `SPEC.md` is covered by at least one slice's **What to build** or **Criteria**, every slice is vertical (or the one preparatory refactor), fits one run and is self-contained, and every **Blocked by** names only lower-numbered slices that slice builds on.
 
-Look up in the code only the facts that shape the cut: which layers a story touches, and what already exists. How to build a slice belongs to `/ptah:plan`.
+## Agreeing on the list
 
-Give each slice a short title, **What to build** with the user stories it covers, and its **Criteria**: testable conditions, each one a spec acceptance criterion or the part of one that this slice proves. Write each slice **self-contained**, per the slices guide. Order the slices so each comes after every slice it builds on; among the slices free to go next, the riskiest rules come first. Give each slice its **Blocked by**, per the slices guide, so independent slices can be worked at the same time.
+Show the user the numbered list: each slice's title, what it builds, what it's blocked by, and its criteria. Name any user story or acceptance criterion the slices leave uncovered. Ask whether any slice is too big or too small, whether to merge or split any, and whether any blocker is missing or unneeded.
 
-The draft is done when every user story and acceptance criterion in `SPEC.md` is covered by at least one slice's **What to build** or **Criteria**, every slice is vertical (or the one preparatory refactor), fits one `/ptah:implement` run and is self-contained, and every slice's **Blocked by** names only lower-numbered slices it builds on.
+When the spec folder already holds work, the user is also approving what happens to it, so the list says what will be discarded: existing slice folders with the plans, summaries and reviews in them, or a flat spec's root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`. An existing slice that comes through unchanged can keep its folder, renamed if it's renumbered. Propose, as part of the same list, which new slices the committed code already delivers.
 
-## Step 3 — Get the list approved
+Revise the list from each reply and show it again. It's agreed when the user approves the list as shown, with every user story and acceptance criterion covered.
 
-Show the numbered list: each slice's title, what it builds, what it's blocked by, and its criteria. Name any user story or acceptance criterion the slices leave uncovered. Ask whether any slice is too big or too small, whether to merge or split any, and whether any blocker is missing or unneeded.
+## Writing the slices
 
-When the spec folder already holds work, the list also says what the approval discards: existing slice folders with the plans, summaries and reviews in them, or on a flat spec the root `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`. An existing slice that comes through unchanged can keep its folder, renamed if it's renumbered. Propose which new slices the committed code already delivers. The user agrees on them as part of the list, and they become `Done:`.
+Delete what the approved list discards, then make `slices/` match it, with one `slices/<nn>-<slug>/` per slice holding its `SLICE.md`. The slices are written when nothing the list discards remains, `slices/` holds exactly the approved slices, numbered in order, and each `SLICE.md` says what the list said.
 
-Revise the list from each reply and show it again. The step is done when the user approves the list as shown, with every user story and acceptance criterion covered.
+## Logging and handing off
 
-## Step 4 — Write the slices
+Append `/slice completed` to `LOGS.md` per `../../guides/logs-format.md`. Its `Done:` names the slices the user agreed the committed code already delivers.
 
-Delete what the approved list discards, then make `slices/` match it: one `slices/<nn>-<slug>/` per slice, holding its `SLICE.md` in the format from `../../guides/slices.md`. The step is done when nothing the list discards remains, `slices/` holds exactly the approved slices, numbered in order, and each `SLICE.md` says what the list said.
+Hand off per `../../guides/result-format.md`, with `.ptah/specs/<feature-name>/slices/` as the artifact. The key facts are how many slices there are, which are done, and which are ready to plan. Add a `Slices` list, one line per slice with its number, title and blockers.
 
-## Step 5 — Log and hand off
-
-Append `/slice completed` to `LOGS.md` per `../../guides/logs-format.md`.
-
-Hand off per `../../guides/result-format.md`, with `.ptah/specs/<feature-name>/slices/` as the artifact. Key facts: how many slices, which are done, and which are ready to plan. Add a `Slices` list, one line per slice with its number, title and blockers. The step is done when the hand-off lists every slice in `slices/`.
+The command is done when the entry is in `LOGS.md` and the hand-off lists every slice in `slices/`.
