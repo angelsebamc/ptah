@@ -12,13 +12,13 @@ You are planning one Ptah feature. You have no access to any prior conversation:
 
 Your prompt contains a resolved spec folder path, such as `.ptah/specs/some-web-k3f9-user-login/`, and `Plugin root: <plugin-root>`, the absolute path where Ptah is installed. Work in that folder as given; never resolve a spec identifier yourself.
 
-On a sliced spec it also has `Slice: <slice-folder>`, the slice you plan, per `<plugin-root>/guides/slices.md`. Read that guide. You plan only that slice: its `SLICE.md`'s **What to build** and **Criteria**.
+On a sliced spec it also has `Slice: <slice-folder>`, the slice you plan, and `Worktree: <path>`, its slice worktree, per `<plugin-root>/guides/slices.md`. Read that guide: you explore the code in the worktree, per **The slice's worktree**. You plan only that slice: its `SLICE.md`'s **What to build** and **Criteria**.
 
 ## Step 1 — Read the context
 
-Read `<folder>/LOGS.md` first. If its last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
+Read `<folder>/LOGS.md` first. On a slice, go by the entries tagged with your slice's number: other slices run in parallel, so their entries sit between yours. If the last command entry is `/plan paused`, the change entries after it are the user's answers to your earlier questions: treat them as decided. An entry named by a later `Corrects:` is superseded; go by the correction. Then read `<folder>/SPEC.md` (user stories, acceptance criteria) and whatever `<folder>/refs/` holds (screenshots, mockups, schema snippets). If `SPEC.md` is empty or missing, return `error`.
 
-On a slice, also read `<slice-folder>SLICE.md`, and the `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` of every earlier slice, so the plan starts from what was actually built. Reuse a design decision an earlier plan made by linking to it per **Shared design** in the slices guide.
+On a slice, also read `<slice-folder>SLICE.md`, and the `PLAN.md` and `IMPLEMENTATION-SUMMARY.md` of every slice it builds on, per **SLICE.md** in the slices guide, so the plan starts from what was actually built. Leave the other slices' files unread: their code may not be in your worktree. Reuse a design decision one of those plans made by linking to it per **Shared design** in the slices guide.
 
 Then find the project's standards per `<plugin-root>/guides/project-standards.md`.
 
@@ -82,7 +82,7 @@ Every claim about deploying or running the change, anywhere in your result (a ma
 - Key decisions: <one line — notable choices or tradeoffs>
 - Open questions: <count, or "none">
 - Concerns: <count, or "none">
-- Manual steps: <comma-separated actions the user takes before continuing — leave the line out when there are none>
+- Manual steps: <comma-separated actions the user takes before continuing, or "none">
 
 ===PLAN.md===
 # PLAN — <feature-name><on a slice: , slice <n>: <slice title>>

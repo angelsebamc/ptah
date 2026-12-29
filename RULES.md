@@ -28,7 +28,7 @@ When the user makes a change themselves in a tool, give the target state as chec
 
 ## Wait for the user
 
-When a command's work is done, hand off and wait for the user to run the next command. Continue into the next command's work only when `.ptah/ptah.yml` allows that command to run it (see [`config`](./guides/config.md)).
+When a command's work is done, hand off and wait for the user to run the next command. Continue into the next command's work only when `.ptah/ptah.yml` allows that command to run it (see [`config`](./guides/config.md)), or the user says yes to its merge offer. `/merge` commits with `/commit`.
 
 ---
 
@@ -40,19 +40,19 @@ On a sliced spec, the rules below apply to the work folder's `PLAN.md`, `IMPLEME
 
 Any step that makes the work contradict `SPEC.md` or `PLAN.md` updates that file in the same step. A `scope-change` updates `SPEC.md`, and `PLAN.md` if it exists.
 
-`IMPLEMENTATION-SUMMARY.md` and `REVIEW.md` are records. `/implement` writes `IMPLEMENTATION-SUMMARY.md` and `/review` writes `REVIEW.md` on each pass; every other command only appends to them, as `/fix` does with its Fix Summary in `REVIEW.md`. `/fix` and changes between commands add each file they touch to `IMPLEMENTATION-SUMMARY.md` under **Changes after implementation** (replacing its `None`) as `` - `<path>` — <what changed> (<source>) ``, where `<source>` is `see change entry #<n>` or `fix <codes>`.
+`IMPLEMENTATION-SUMMARY.md` and `REVIEW.md` are records. `/implement` writes `IMPLEMENTATION-SUMMARY.md` and `/review` writes `REVIEW.md` on each pass; every other command only appends to them, as `/fix` does with its Fix Summary in `REVIEW.md`. `/fix`, `/merge` when it settles a clash, and changes between commands add each file they touch to `IMPLEMENTATION-SUMMARY.md` under **Changes after implementation** (replacing its `None`) as `` - `<path>` — <what changed> (<source>) ``, where `<source>` is `see change entry #<n>` or `fix <codes>`.
 
 ---
 
 ## Changes between commands
 
-Outside `/implement` and `/fix`, edit source files only when the user asks for a change between commands, and handle the request by its kind.
+Outside `/implement`, `/fix` and `/merge`, edit source files only when the user asks for a change between commands, and handle the request by its kind.
 
 A change that needs planning (a design decision, a change to the plan's architecture, work across many files), and any change asked for before `IMPLEMENTATION-SUMMARY.md` exists, goes into the artifacts only: update `SPEC.md` or `PLAN.md` per **Artifact ownership**, then hand off to `/ptah:plan <id>` if there's no `PLAN.md` yet, otherwise to `/ptah:implement <id>`.
 
 Make any other change in this session. Update `SPEC.md` or `PLAN.md` per **Artifact ownership** if the change contradicts them, log a change entry, add each file it touches to `IMPLEMENTATION-SUMMARY.md` per **Artifact ownership** citing that entry, then hand off to `/ptah:review <id>`.
 
-On a sliced spec, a change before the feature is finished is work in the current slice, including a change to an earlier or a later slice, per **Changes across slices** in [`slices`](./guides/slices.md).
+On a sliced spec, make the change where **Changes across slices** in [`slices`](./guides/slices.md) puts it: which slice, and which worktree or folder.
 
 ---
 
@@ -89,15 +89,16 @@ Two roots, never mixed.
 | Location | Purpose |
 |----------|---------|
 | `RULES.md` | This file |
-| `guides/` | `vocabulary.md`, `result-format.md`, `logs-format.md`, `config.md`, `spec-identifiers.md`, `tickets.md`, `slices.md`, `base-branch.md`, `delegated-work.md`, `project-standards.md`, `code-smells.md` |
+| `guides/` | `vocabulary.md`, `result-format.md`, `logs-format.md`, `config.md`, `spec-identifiers.md`, `tickets.md`, `slices.md`, `base-branch.md`, `worktrees.md`, `delegated-work.md`, `project-standards.md`, `code-smells.md` |
 | `skills/<command>/` | One skill per command, invoked as `/ptah:<command>` |
 | `agents/` | Subagents, dispatched as `ptah:architect`, `ptah:implementer`, `ptah:reviewer`. See [`delegated work`](./guides/delegated-work.md) |
 
-**Project files** are the work product, relative to the project root (the session's working directory):
+**Project files** are the work product, relative to the project root (the session's working directory). The one exception is `/ptah:spec`, which can write a new spec under another worktree's root, per [`worktrees`](./guides/worktrees.md):
 
 | Location | Purpose |
 |----------|---------|
-| `.ptah/ptah.yml` | Project config, created by `/ptah:init`. Every key is documented in [`config`](./guides/config.md) |
-| `.ptah/specs/<TICKET-ID>-<slug>/`, `.ptah/specs/<repo>-<code>-<slug>/` | Per-feature work product (created by `/ptah:spec` or `/ptah:pull`) |
+| `.ptah/ptah.yml` | Project config, created by `/ptah:config`. Every key is documented in [`config`](./guides/config.md) |
+| `.ptah/specs/<TICKET-ID>-<slug>/`, `.ptah/specs/<repo>-<code>-<slug>/` | Per-feature work product (created by `/ptah:spec`) |
 | `.ptah/specs/<spec>/slices/<nn>-<slug>/` | One slice of a sliced spec: `SLICE.md` (created by `/ptah:slice`), then its `PLAN.md`, `IMPLEMENTATION-SUMMARY.md` and `REVIEW.md`. See [`slices`](./guides/slices.md) |
+| `../<repo>-<id>-slice-<n>/` | A slice's worktree, on its slice branch, holding code only. Created by `/ptah:plan`, removed by `/ptah:merge` once the slice is merged. See [`slices`](./guides/slices.md) |
 | `.ptah/reviews/<branch-folder>/` | A review of a branch with no Ptah spec: `REVIEW.md`, and `TICKET.md` when it reviews against a ticket (written by `/ptah:review`). `<branch-folder>` is the branch name with each `/` turned into `-`, then kebab-cased per `spec-identifiers.md` |
