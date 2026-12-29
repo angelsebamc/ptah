@@ -12,9 +12,7 @@ Configure Ptah for this project.
 
 ## Step 1 — Read the current config
 
-Read `.ptah/ptah.yml`. If it exists, its values are the starting point; if it's missing, start from an empty config. If it isn't valid YAML, stop:
-
-> "`.ptah/ptah.yml` isn't valid YAML. Fix it by hand, then re-run `/ptah:config`."
+Read `.ptah/ptah.yml`. If it exists, its values are the starting point; if it's missing, start from an empty config. If it isn't valid YAML, stop: tell the user to fix `.ptah/ptah.yml` by hand, then re-run `/ptah:config`.
 
 ## Step 2 — Ask
 
@@ -30,11 +28,11 @@ Ask the six questions below. With each, show the current value when one is set; 
 
 5. **Worktree per spec.** Skip it if the project isn't a git repository (`git rev-parse --git-dir` fails). Whether `/ptah:spec` should create a branch and a git worktree, in a folder beside the main checkout, for each new spec, so several can be worked on in parallel. Say that the user then opens that folder with their agent to go on, and recommend `no`.
 
-   On `yes`, ask for the two things that make a new worktree ready to work in, where `none` leaves either one unset. For the setup command, recommend the one that installs the project's dependencies, judging by its lockfiles and docs. For the ignored files to copy, recommend those the project needs to run, such as local settings and env files, from what `git ls-files --others --ignored --exclude-standard --directory` lists; leave out dependencies and build output, which the setup command recreates, and `.ptah/ptah.yml`, which is always copied.
+   Whatever the answer, ask for the two things that make a new worktree ready to work in, since `/ptah:plan` also creates one for each slice of a sliced spec. `none` leaves either one unset. For the setup command, recommend the one that installs the project's dependencies, judging by its lockfiles and docs. For the ignored files to copy, recommend those the project needs to run, such as local settings and env files, from what `git ls-files --others --ignored --exclude-standard --directory` lists; leave out dependencies and build output, which the setup command recreates, and `.ptah/`, which Ptah handles itself.
 
 6. **Keep `.ptah/` out of git.** Skip it if the project isn't a git repository. `<exclude>` is the path `git rev-parse --git-path info/exclude` prints, which also works in worktrees, where `.git` is a file.
 
-   First find the current state. If `git ls-files .ptah` lists any file, the state is `tracked` and git already tracks `.ptah/`, so it can't be excluded locally: don't ask. Tell the user so, and that to stop tracking it they can run `git rm -r --cached .ptah` themselves and commit. Never run it for them. Otherwise `git check-ignore -v .ptah/` decides the state: exit `1` is `tracked`; exit `0` is `excluded locally` when the source in its output (`<source>:<line>:<pattern>`) is `<exclude>`, and `ignored by <source>` for any other source.
+   First find the current state. If `git ls-files .ptah` lists any file, the state is `tracked` and git already tracks `.ptah/`, so it can't be excluded locally and the question is skipped. Tell the user so, and that stopping tracking is theirs to do: they run `git rm -r --cached .ptah` and commit. Never run it for them. Otherwise `git check-ignore -v .ptah/` decides the state: exit `1` is `tracked`; exit `0` is `excluded locally` when the source in its output (`<source>:<line>:<pattern>`) is `<exclude>`, and `ignored by <source>` for any other source.
 
    Show the current state, then ask whether to keep `.ptah/` out of git for this developer only (yes / no). Explain that it goes in `.git/info/exclude`, which is never committed, so teammates aren't affected, but they won't see this developer's specs either.
 
@@ -62,15 +60,15 @@ worktrees:
     - <path>
 ```
 
-Set only these keys, and leave every other key as it was. Omit `tickets` when there's no ticket server, and `commands.spec` when question 5 was skipped. Under `worktrees`, omit a key answered `none`, and change neither unless question 5 was answered `yes`.
+Set only these keys, and leave every other key as it was. Omit `tickets` when there's no ticket server, and `commands.spec` when question 5 was skipped. Under `worktrees`, omit a key answered `none`, and leave both as they were when question 5 was skipped.
 
 ## Step 4 — Apply the git choice
 
-Act only if question 6 was asked and the answer changes the current state:
+Act when question 6 was asked and the answer changes the current state:
 
 - **`yes` from `tracked`**: append the line `.ptah/` to `<exclude>`, creating the file and its folder if missing, starting on a new line, and skipping it if the line is already there.
-- **`no` from `excluded locally`**: remove the line `.ptah/` from `<exclude>`, touching no other line. Run `git check-ignore -v .ptah/` again; if it still exits `0`, tell the user `.ptah/` is still ignored by `<pattern>` in `<source>`, and that they can change that rule themselves if they want it tracked.
-- **`no` from `ignored by <source>`**: change nothing. Tell the user `.ptah/` is ignored by `<source>`, which `/ptah:config` doesn't edit, so they can change that rule themselves if they want it tracked.
+- **`no` from `excluded locally`**: remove the line `.ptah/` from `<exclude>`, leaving every other line as it is. Run `git check-ignore -v .ptah/` again; if it still exits `0`, tell the user `.ptah/` is still ignored by `<pattern>` in `<source>`, and that they can change that rule themselves if they want it tracked.
+- **`no` from `ignored by <source>`**: leave every file as it is. Tell the user `.ptah/` is ignored by `<source>`, a rule that's theirs to change if they want it tracked.
 
 The step is done when the git state matches the answer, or the user knows which rule they'd have to change.
 
@@ -88,4 +86,4 @@ worktree copy: <paths> | none
 git: .ptah/ excluded locally | ignored by <source> | tracked
 ```
 
-The `git:` line shows the state after Step 4, and is left out when question 6 was skipped. The `spec:` line is left out when question 5 was skipped, and the two `worktree` lines unless `spec:` shows `true`.
+The `git:` line shows the state after Step 4, and is left out when question 6 was skipped. The `spec:` line and the two `worktree` lines are left out when question 5 was skipped.

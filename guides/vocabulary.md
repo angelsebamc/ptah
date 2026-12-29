@@ -16,9 +16,9 @@ The `<status>` in a `LOGS.md` command entry heading: `## #<n> â€” <timestamp> â€
 
 | Value | Meaning | Written when |
 |---|---|---|
-| `completed` | The command produced its artifact | The command finishes normally |
-| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`) |
-| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem |
+| `completed` | The command produced its artifact, or for `/merge`, finished the merge | The command finishes normally |
+| `paused` | The command stopped to wait for the user | A subagent returned `needs-input` (`plan`, `implement`), or `/merge` has a question nobody can answer now |
+| `failed` | The command stopped without producing its artifact | A subagent returned `error`, or a result with a fatal problem, or `/merge` couldn't merge |
 
 ### Change type
 
@@ -43,7 +43,7 @@ The `Trigger:` field of a `LOGS.md` change entry.
 
 ### Answer marker
 
-The prefix of a change entry's `What:` when it records a subagent question the user can't answer yet.
+The prefix of a change entry's `What:` when it records a question the user can't answer yet.
 
 | Value | Meaning |
 |---|---|
